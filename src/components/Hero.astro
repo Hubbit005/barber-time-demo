@@ -5,6 +5,8 @@ import Icon from './Icon.astro';
 import { BOOKSY, PHONE_HREF } from '../data/business';
 import heroDesktop from '../assets/generated/hero-desktop.jpg';
 import heroMobile from '../assets/generated/hero-mobile.jpg';
+import salonDesk from '../assets/booksy/salon-tlo-desktop.jpg';
+import salonMob from '../assets/booksy/salon-tlo-mobile.jpg';
 
 // Statyczny zapas sceny 3D (grafiki Higgsfield): AVIF + WebP, osobno telefon i desktop.
 const build = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
@@ -19,9 +21,22 @@ const sets = {
   mobWebp: await build(heroMobile, mob, 'webp'),
   deskAvif: await build(heroDesktop, desk, 'avif'),
   deskWebp: await build(heroDesktop, desk, 'webp'),
+  // Tło sceny: rozmyte wnętrze salonu (fragment tła realizacji z Booksy)
+  salonMobAvif: await build(salonMob, [414, 828], 'avif'),
+  salonMobWebp: await build(salonMob, [414, 828], 'webp'),
+  salonDeskAvif: await build(salonDesk, [960, 1920], 'avif'),
+  salonDeskWebp: await build(salonDesk, [960, 1920], 'webp'),
 };
+const salonFallback = await getImage({ src: salonDesk, width: 1280, format: 'jpeg', quality: 70 });
 ---
 <section id="top" class="hero" data-hero aria-labelledby="hero-title">
+  <picture class="hero-backdrop" aria-hidden="true">
+    <source media="(max-width: 767px)" type="image/avif" srcset={sets.salonMobAvif} sizes="100vw" />
+    <source media="(max-width: 767px)" type="image/webp" srcset={sets.salonMobWebp} sizes="100vw" />
+    <source type="image/avif" srcset={sets.salonDeskAvif} sizes="100vw" />
+    <source type="image/webp" srcset={sets.salonDeskWebp} sizes="100vw" />
+    <img src={salonFallback.src} alt="" decoding="async" width="1280" height="720" />
+  </picture>
   <picture class="hero-poster" aria-hidden="true">
     <source media="(max-width: 767px)" type="image/avif" srcset={sets.mobAvif} sizes="100vw" />
     <source media="(max-width: 767px)" type="image/webp" srcset={sets.mobWebp} sizes="100vw" />
@@ -57,7 +72,7 @@ const sets = {
         </a>
       </div>
     </div>
-    <T as="p" k="hero.drag" class="drag-hint pointer-events-none absolute left-0 right-0 -top-9 text-center text-xs tracking-wide text-bone/55 md:hidden" />
+    <T as="p" k="hero.drag" class="drag-hint pointer-events-none absolute left-0 right-0 -top-7 text-center text-[11px] tracking-wide text-bone/55 md:hidden" />
   </div>
 </section>
 
