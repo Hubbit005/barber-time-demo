@@ -1,0 +1,47 @@
+---
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { BOOKSY } from '../data/business';
+const reviews = [
+  { name: 'Artur', q: 'reviews.q1', m: 'reviews.m11' },
+  { name: 'Tomasz', q: 'reviews.q2', m: 'reviews.m11' },
+  { name: 'Wojciech', q: 'reviews.q3', m: 'reviews.m10' },
+] as const;
+---
+<section id="opinie" class="border-y border-line/60 bg-graphite py-20 md:py-28" aria-labelledby="reviews-title">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div data-reveal>
+      <T as="p" k="reviews.kicker" class="kicker" />
+      <T as="h2" k="reviews.title" id="reviews-title" class="h2 mt-3" />
+    </div>
+
+    <ul class="mt-10 grid gap-4 md:grid-cols-3">
+      {reviews.map((r, i) => (
+        <li data-reveal style={`--d:${i * 90}ms`}>
+          <figure class="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 md:p-7">
+            <div class="flex gap-0.5 text-gold" role="img" aria-label="5/5">
+              {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="size-5" />)}
+            </div>
+            <blockquote class="mt-5 flex-1 font-display text-2xl font-normal leading-snug md:text-[1.7rem]" lang="pl">
+              „<T k={r.q} />”
+            </blockquote>
+            <figcaption class="mt-6 flex items-center justify-between text-sm">
+              <span class="font-semibold text-bone">{r.name}</span>
+              <T k={r.m} class="text-mute" />
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-gold/30 bg-ink/50 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8" data-reveal>
+      <div>
+        <p class="font-display text-4xl uppercase md:text-5xl"><T k="reviews.summary" /></p>
+        <T as="p" k="reviews.five" class="mt-1 text-mute" />
+      </div>
+      <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-ghost">
+        <T k="reviews.cta" /><Icon name="arrow" class="size-4" />
+      </a>
+    </div>
+  </div>
+</section>

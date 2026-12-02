@@ -1,0 +1,97 @@
+---
+import { getImage } from 'astro:assets';
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { BOOKSY, PHONE_HREF } from '../data/business';
+import heroDesktop from '../assets/generated/hero-desktop.jpg';
+import heroMobile from '../assets/generated/hero-mobile.jpg';
+
+// Statyczny zapas sceny 3D (grafiki Higgsfield): AVIF + WebP, osobno telefon i desktop.
+const build = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
+  (await Promise.all(widths.map((w) => getImage({ src, width: w, format, quality: format === 'avif' ? 55 : 72 }))))
+    .map((img, i) => `${img.src} ${widths[i]}w`)
+    .join(', ');
+const mob = [540, 828, 1080];
+const desk = [1024, 1600, 2400];
+const fallbackImg = await getImage({ src: heroDesktop, width: 1600, format: 'jpeg', quality: 72 });
+const sets = {
+  mobAvif: await build(heroMobile, mob, 'avif'),
+  mobWebp: await build(heroMobile, mob, 'webp'),
+  deskAvif: await build(heroDesktop, desk, 'avif'),
+  deskWebp: await build(heroDesktop, desk, 'webp'),
+};
+---
+<section id="top" class="hero" data-hero aria-labelledby="hero-title">
+  <picture class="hero-poster" aria-hidden="true">
+    <source media="(max-width: 767px)" type="image/avif" srcset={sets.mobAvif} sizes="100vw" />
+    <source media="(max-width: 767px)" type="image/webp" srcset={sets.mobWebp} sizes="100vw" />
+    <source type="image/avif" srcset={sets.deskAvif} sizes="100vw" />
+    <source type="image/webp" srcset={sets.deskWebp} sizes="100vw" />
+    <img src={fallbackImg.src} alt="" loading="lazy" decoding="async" width="1600" height="905" />
+  </picture>
+  <div class="hero-beam"></div>
+  <div class="hero-grain"></div>
+
+  <h1 id="hero-title" class="hero-word" data-hero-word aria-label="Barber Time">
+    <span aria-hidden="true">Barber</span> <span aria-hidden="true">Time</span>
+  </h1>
+
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 pb-8 md:flex-row md:items-end md:justify-between md:px-8 md:pb-12">
+      <div class="max-w-md">
+        <T as="p" k="hero.lead" class="text-xl font-medium leading-snug text-bone md:text-2xl" />
+        <a href={BOOKSY} target="_blank" rel="noopener" class="mt-3 inline-flex min-h-12 items-center gap-2 text-sm text-bone/80 hover:text-gold-2">
+          <span class="stars text-base" aria-hidden="true">★★★★★</span>
+          <T k="hero.rating" />
+        </a>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-gold text-base">
+          <Icon name="calendar" /><T k="cta.book" />
+        </a>
+        <a href={PHONE_HREF} class="btn btn-ghost text-base">
+          <Icon name="phone" /><T k="cta.call" />
+        </a>
+      </div>
+    </div>
+    <T as="p" k="hero.drag" class="drag-hint pointer-events-none absolute left-0 right-0 -top-9 text-center text-xs tracking-wide text-bone/55 md:hidden" />
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ?3d wymusza scenę (test bez GPU, prezentacja na słabszym sprzęcie)
+  const force = new URLSearchParams(location.search).has('3d');
+  // WebGL dostępny i sprzętowy? Renderer programowy (SwiftShader, llvmpipe) nie da płynnej sceny.
+  const glOk = (() => {
+    try {
+      const c = document.createElement('canvas');
+      const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
+      if (!gl) return false;
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+    } catch {
+      return false;
+    }
+  })();
+
+  if (!force && (reduce || !glOk)) {
+    hero.classList.add('is-static');
+  } else {
+    // Scena 3D ładowana leniwie: po zdarzeniu load i w wolnej chwili przeglądarki.
+    const start = () =>
+      import('../scripts/hero3d')
+        .then((m) => m.initHero(hero, force))
+        .catch(() => hero.classList.add('is-static'));
+    const idle = (fn: () => void) =>
+      'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200);
+    if (document.readyState === 'complete') idle(start);
+    else addEventListener('load', () => idle(start), { once: true });
+  }
+</script>

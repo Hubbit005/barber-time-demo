@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { INSTAGRAM } from '../data/business';
+import tools from '../assets/generated/narzedzia.jpg';
+---
+<section id="barberka" class="relative isolate overflow-hidden py-24 md:py-36" aria-labelledby="barber-title">
+  <Picture
+    src={tools}
+    formats={['avif', 'webp']}
+    widths={[640, 1024, 1600, 2048]}
+    sizes="100vw"
+    alt=""
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 -z-10 size-full object-cover object-center opacity-70"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent"></div>
+
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="max-w-xl rounded-3xl border border-white/10 bg-ink/70 p-6 backdrop-blur-md md:p-10" data-reveal>
+      <T as="p" k="barber.kicker" class="kicker" />
+      <div class="mt-5 flex items-center gap-4">
+        <div class="grid size-16 shrink-0 place-items-center rounded-full border border-gold/50 bg-surface font-display text-3xl font-semibold text-gold" aria-hidden="true">W</div>
+        <div>
+          <h2 id="barber-title" class="font-display text-4xl font-semibold uppercase leading-none tracking-wide md:text-5xl">Wiktoria</h2>
+          <T as="p" k="barber.role" class="mt-1 text-mute" />
+        </div>
+      </div>
+      <T as="p" k="barber.bio" class="mt-6 text-lg leading-relaxed text-bone/90" />
+      <T as="p" k="barber.sample" class="sample-tag mt-4" />
+      <div class="mt-7">
+        <a href={INSTAGRAM} target="_blank" rel="noopener" class="btn btn-ghost">
+          <Icon name="instagram" /><span>@_barber_time_</span>
+        </a>
+        <T as="p" k="barber.ig" class="sr-only" />
+      </div>
+    </div>
+  </div>
+</section>

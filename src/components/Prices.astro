@@ -1,0 +1,61 @@
+---
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { BOOKSY, SERVICES } from '../data/business';
+import type { Key } from '../data/i18n';
+---
+<section id="cennik" class="relative z-10 -mt-px bg-ink py-20 md:py-28" aria-labelledby="prices-title">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div>
+        <T as="p" k="prices.kicker" class="kicker" />
+        <T as="h2" k="prices.title" id="prices-title" class="h2 mt-3" />
+      </div>
+      <T as="p" k="prices.note" class="max-w-xs text-mute" />
+    </div>
+
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:gap-4">
+      {SERVICES.map((s, i) => {
+        const known = s.price !== null;
+        return (
+          <li data-reveal style={`--d:${(i % 4) * 70}ms`}>
+            <article class:list={[
+              'tilt relative flex h-full flex-col rounded-2xl border p-5 md:p-6',
+              'promo' in s && s.promo ? 'border-gold/60 bg-surface-2' : 'border-line bg-surface hover:border-gold/40',
+            ]}>
+              {'promo' in s && s.promo && (
+                <T k="prices.promo" class="absolute -top-3 left-5 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink" />
+              )}
+              <h3 class="font-display text-2xl font-medium uppercase leading-tight tracking-wide">
+                <T k={`svc.${s.key}.name` as Key} />
+              </h3>
+              <T as="p" k={`svc.${s.key}.desc` as Key} class="mt-1 text-sm text-mute" />
+              <div class="mt-auto flex items-end justify-between gap-3 pt-6">
+                {known ? (
+                  <p class="font-display text-5xl font-semibold leading-none text-gold md:text-[3.4rem]">
+                    {s.price}<span class="ml-1 text-2xl font-normal text-gold/80"><T k="currency" /></span>
+                  </p>
+                ) : (
+                  <a href={BOOKSY} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 font-semibold text-gold-2 underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+                    <T k="prices.checkBooksy" /><Icon name="arrow" class="size-4" />
+                  </a>
+                )}
+                {s.time && (
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap pb-1 text-sm text-mute">
+                    <Icon name="clock" class="size-4" /><T k={`svc.${s.key}.time` as Key} />
+                  </span>
+                )}
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="mt-10 flex justify-center" data-reveal>
+      <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-gold w-full text-base sm:w-auto">
+        <Icon name="calendar" /><T k="prices.cta" />
+      </a>
+    </div>
+  </div>
+</section>

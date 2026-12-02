@@ -1,0 +1,14 @@
+---
+/**
+ * Tekst tłumaczony: renderuje PL, a przełącznik języka podmienia treść po kluczu.
+ */
+import { t, type Key } from '../data/i18n';
+interface Props {
+  k: Key;
+  as?: string;
+  class?: string;
+  [attr: string]: unknown;
+}
+const { k, as: Tag = 'span', class: className, ...rest } = Astro.props;
+---
+<Tag class={className} data-i18n={k} set:html={t(k)} {...rest} />

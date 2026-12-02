@@ -1,0 +1,34 @@
+---
+import { Picture } from 'astro:assets';
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { BOOKSY } from '../data/business';
+import { t } from '../data/i18n';
+import bon from '../assets/generated/bon.jpg';
+---
+<section id="bon" class="relative overflow-hidden bg-ink py-20 md:py-28" aria-labelledby="gift-title">
+  <div class="pointer-events-none absolute -right-40 top-10 size-[520px] rounded-full bg-copper/15 blur-3xl"></div>
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-16 md:px-8">
+    <div class="order-2 md:order-1" data-reveal>
+      <T as="p" k="gift.kicker" class="kicker" />
+      <T as="h2" k="gift.title" id="gift-title" class="h2 mt-3" />
+      <T as="p" k="gift.text" class="mt-5 max-w-md text-lg leading-relaxed text-bone/85" />
+      <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-gold mt-8 w-full text-base sm:w-auto">
+        <Icon name="gift" /><T k="gift.cta" />
+      </a>
+    </div>
+    <div class="order-1 md:order-2" data-reveal style="--d:120ms">
+      <Picture
+        src={bon}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 900]}
+        sizes="(min-width: 768px) 42vw, 90vw"
+        alt={t('gift.alt')}
+        data-i18n-attr="alt:gift.alt"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl shadow-black/60 ring-1 ring-white/10"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { INSTAGRAM } from '../data/business';
+import { t, type Key } from '../data/i18n';
+import r1 from '../assets/booksy/realizacja-1.jpg';
+import r2 from '../assets/booksy/realizacja-2.jpg';
+import r3 from '../assets/booksy/realizacja-3.jpg';
+import r4 from '../assets/booksy/realizacja-4.jpg';
+import r5 from '../assets/booksy/realizacja-5.jpg';
+const photos = [r1, r2, r3, r4, r5];
+---
+<section id="realizacje" class="bg-ink py-20 md:py-28" aria-labelledby="work-title">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div>
+        <T as="p" k="work.kicker" class="kicker" />
+        <T as="h2" k="work.title" id="work-title" class="h2 mt-3" />
+      </div>
+      <div class="flex items-center gap-4">
+        <T as="p" k="work.note" class="max-w-xs text-mute" />
+      </div>
+    </div>
+  </div>
+
+  <ul class="snap-row mt-10 flex gap-3 overflow-x-auto px-5 pb-2 md:mx-auto md:grid md:max-w-7xl md:grid-cols-5 md:gap-4 md:overflow-visible md:px-8" data-reveal>
+    {photos.map((src, i) => (
+      <li class="w-[76vw] shrink-0 sm:w-[44vw] md:w-auto">
+        <figure class="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface">
+          <Picture
+            src={src}
+            formats={['avif', 'webp']}
+            widths={[320, 480, 720]}
+            sizes="(min-width: 768px) 19vw, 76vw"
+            alt={t(`work.alt${i + 1}` as Key)}
+            data-i18n-attr={`alt:work.alt${i + 1}`}
+            loading="lazy"
+            decoding="async"
+            class="size-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"
+          />
+        </figure>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mx-auto mt-6 flex max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+    <T as="p" k="work.swipe" class="text-xs uppercase tracking-[0.2em] text-mute md:hidden" />
+    <a href={INSTAGRAM} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 font-semibold text-gold-2 hover:text-gold md:ml-auto">
+      <Icon name="instagram" />@_barber_time_<Icon name="arrow" class="size-4" />
+    </a>
+  </div>
+</section>

@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+/*
+ * Paleta: grafit z grafik hero + złoto z szyldu Barber Time (logo w Booksy),
+ * przesunięte w stronę miedzi z oświetlenia scen Higgsfield.
+ */
+@theme {
+  --color-ink: #0e0d0c;
+  --color-graphite: #151412;
+  --color-surface: #1c1a18;
+  --color-surface-2: #24211e;
+  --color-line: #34302b;
+  --color-mute: #a59d93;
+  --color-bone: #f4efe8;
+  --color-gold: #d4aa5c;
+  --color-gold-2: #e8c47e;
+  --color-copper: #b9733f;
+
+  --font-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-2);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    transition:
+      transform 0.2s var(--ease-out-soft),
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-ink);
+    box-shadow: 0 10px 30px -10px rgb(212 170 92 / 0.55);
+  }
+  .btn-gold:hover {
+    background: var(--color-gold-2);
+  }
+  .btn-ghost {
+    border: 1px solid rgb(244 239 232 / 0.25);
+    color: var(--color-bone);
+    background: rgb(14 13 12 / 0.35);
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold-2);
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .kicker::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    font-size: clamp(2.6rem, 9vw, 5rem);
+  }
+  .sample-tag {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border: 1px dashed rgb(212 170 92 / 0.6);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-gold-2);
+  }
+}
+
+/* Wjazd sekcji przy przewijaniu: tylko gdy działa JS i ruch jest dozwolony. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Karty cennika: przechylenie 3D tylko na urządzeniach z kursorem. */
+.tilt {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--ease-out-soft),
+    border-color 0.25s,
+    background-color 0.25s;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1100px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgb(232 164 98 / 0.22), transparent 70%),
+    radial-gradient(90% 60% at 50% 100%, rgb(185 115 63 / 0.10), transparent 70%),
+    linear-gradient(180deg, #1a1714 0%, #110f0e 55%, #0c0b0a 100%);
+}
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-beam {
+  position: absolute;
+  left: 50%;
+  top: -10%;
+  z-index: 0;
+  width: min(900px, 140vw);
+  height: 85%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 60% at 50% 0%, rgb(255 214 165 / 0.20), transparent 75%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.hero-word {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 12%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  font-size: clamp(6rem, 30vw, 20rem);
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, #f6e2bd 0%, #d4aa5c 45%, #8a5a2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  will-change: transform;
+}
+.hero-word span {
+  display: block;
+}
+@media (min-width: 768px) {
+  .hero-word {
+    top: 23%;
+    font-size: clamp(7rem, 14.5vw, 17rem);
+  }
+  .hero-word span {
+    display: inline;
+  }
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out-soft);
+  touch-action: pan-y;
+}
+.hero.is-3d .hero-canvas {
+  opacity: 1;
+}
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+}
+.hero-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+.hero.is-static .hero-poster {
+  display: block;
+}
+.hero.is-static .hero-word {
+  opacity: 0.9;
+  mix-blend-mode: normal;
+}
+.hero-shade {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  height: 52%;
+  background: linear-gradient(180deg, transparent, rgb(12 11 10 / 0.85) 55%, #0e0d0c);
+  pointer-events: none;
+}
+.hero-content {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.drag-hint {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hero.is-3d .drag-hint {
+  opacity: 1;
+}
+
+/* Galeria realizacji: na telefonie poziomy pasek ze scroll-snap. */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: center;
+}
+
+.stars {
+  color: var(--color-gold);
+  letter-spacing: 0.15em;
+}
