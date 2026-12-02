@@ -5,76 +5,136 @@ import { ADDRESS_LINE1, ADDRESS_LINE2, MAPS_DIRECTIONS, MAPS_EMBED, PHONE_DISPLA
 import { t } from '../data/i18n';
 ---
 <section id="dojazd" class="bg-graphite py-20 md:py-28" aria-labelledby="visit-title">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[1fr_1.15fr] md:gap-14 md:px-8">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div data-reveal>
       <T as="p" k="visit.kicker" class="kicker" />
       <T as="h2" k="visit.title" id="visit-title" class="h2 mt-3" />
-      <T as="p" k="visit.since" class="mt-3 text-mute" />
-
-      <dl class="mt-8 space-y-6">
-        <div class="pl-10">
-          <dt class="relative text-xs uppercase tracking-[0.18em] text-mute"><Icon name="pin" class="absolute -left-10 -top-0.5 size-6 text-gold" /><T k="visit.address" /></dt>
-          <dd class="mt-1 text-lg">{ADDRESS_LINE1}<br />{ADDRESS_LINE2}</dd>
-        </div>
-        <div class="pl-10">
-          <dt class="relative text-xs uppercase tracking-[0.18em] text-mute"><Icon name="phone" class="absolute -left-10 -top-0.5 size-6 text-gold" /><T k="visit.phone" /></dt>
-          <dd class="mt-1"><a href={PHONE_HREF} class="inline-flex min-h-12 items-center text-2xl font-semibold text-bone hover:text-gold-2">{PHONE_DISPLAY}</a></dd>
-        </div>
-        <div class="pl-10">
-            <dt class="relative text-xs uppercase tracking-[0.18em] text-mute"><Icon name="clock" class="absolute -left-10 -top-0.5 size-6 text-gold" /><T k="visit.hours" /><span class="text-gold">*</span></dt>
-            <dd class="mt-2 max-w-xs">
-              <table class="w-full text-lg">
-                <tbody>
-                  <tr><T as="th" k="visit.monfri" scope="row" class="py-1 pr-6 text-left font-normal" /><td class="py-1 text-right">9:00–19:00</td></tr>
-                  <tr><T as="th" k="visit.sat" scope="row" class="py-1 pr-6 text-left font-normal" /><td class="py-1 text-right">9:00–15:00</td></tr>
-                  <tr class="text-mute"><T as="th" k="visit.sun" scope="row" class="py-1 pr-6 text-left font-normal" /><T as="td" k="visit.closed" class="py-1 text-right" /></tr>
-                </tbody>
-              </table>
-              <T as="p" k="visit.sample" class="mt-2 text-xs text-gold-2/80" />
-            </dd>
-        </div>
-      </dl>
-
-      <ul class="mt-8 flex flex-wrap gap-2">
-        <li class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm"><Icon name="parking" class="size-4 text-gold" /><T k="visit.parking" /></li>
-        <li class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm"><Icon name="kid" class="size-4 text-gold" /><T k="visit.kids" /></li>
-        <li class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm"><Icon name="shield" class="size-4 text-gold" /><T k="visit.clean" /></li>
-      </ul>
+      <T as="p" k="visit.since" class="mt-3 text-silver" />
     </div>
 
-    <div data-reveal style="--d:120ms">
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <li data-reveal>
+        <article class="card card-neon flex h-full flex-col p-6 md:p-7">
+          <Icon name="pin" class="size-7" />
+          <T as="h3" k="visit.address" class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-silver" />
+          <p class="mt-2 text-lg text-bone">{ADDRESS_LINE1}<br />{ADDRESS_LINE2}</p>
+          <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener" class="mt-auto inline-flex min-h-12 items-center gap-2 pt-4 font-semibold text-neon hover:text-neon-2">
+            <Icon name="route" class="size-5" /><T k="visit.route" />
+          </a>
+        </article>
+      </li>
+      <li data-reveal style="--d:70ms">
+        <article class="card card-neon flex h-full flex-col p-6 md:p-7">
+          <Icon name="phone" class="size-7" />
+          <T as="h3" k="visit.phone" class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-silver" />
+          <a href={PHONE_HREF} class="mt-2 inline-flex min-h-12 items-center font-display text-4xl font-medium tracking-wide text-bone hover:text-neon-2">{PHONE_DISPLAY}</a>
+        </article>
+      </li>
+      <li data-reveal style="--d:140ms" class="sm:row-span-2 lg:row-span-1">
+        <article class="card card-neon flex h-full flex-col p-6 md:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <Icon name="clock" class="size-7" />
+            <p class="open-now inline-flex items-center gap-2 text-sm text-silver" data-open-now hidden>
+              <span class="open-now__dot" aria-hidden="true"></span>
+              <span data-open-label></span>
+            </p>
+          </div>
+          <h3 class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-silver"><T k="visit.hours" /><span class="text-neon">*</span></h3>
+          <table class="mt-2 w-full text-lg text-bone">
+            <tbody>
+              <tr><T as="th" k="visit.monfri" scope="row" class="py-1 pr-6 text-left font-normal" /><td class="py-1 text-right">9:00–19:00</td></tr>
+              <tr><T as="th" k="visit.sat" scope="row" class="py-1 pr-6 text-left font-normal" /><td class="py-1 text-right">9:00–15:00</td></tr>
+              <tr class="text-silver"><T as="th" k="visit.sun" scope="row" class="py-1 pr-6 text-left font-normal" /><T as="td" k="visit.closed" class="py-1 text-right" /></tr>
+            </tbody>
+          </table>
+          <T as="p" k="visit.sample" class="mt-auto pt-3 text-xs text-silver" />
+        </article>
+      </li>
+      {([
+        ['parking', 'visit.parking'],
+        ['kid', 'visit.kids'],
+        ['shield', 'visit.clean'],
+      ] as const).map(([icon, k], i) => (
+        <li data-reveal style={`--d:${i * 70}ms`}>
+          <article class="card card-neon flex h-full items-center gap-4 p-6 md:p-7">
+            <Icon name={icon} class="size-7 shrink-0" />
+            <T as="h3" k={k} class="text-lg font-medium text-bone" />
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-5 lg:mt-6" data-reveal>
       <div
-        class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface sm:aspect-[4/3] md:aspect-auto md:h-full md:min-h-[460px]"
+        class="card relative aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/8]"
         data-map
         data-src={MAPS_EMBED}
         data-title={t('visit.mapTitle')}
         data-i18n-attr="data-title:visit.mapTitle"
       >
         <div data-map-placeholder class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-          <svg class="absolute inset-0 size-full opacity-[0.12]" aria-hidden="true">
+          <svg class="absolute inset-0 size-full opacity-[0.14]" aria-hidden="true">
             <defs>
               <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                <path d="M36 0H0v36" fill="none" stroke="#d4aa5c" stroke-width="1" />
+                <path d="M36 0H0v36" fill="none" stroke="#b9bdc3" stroke-width="1" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
-            <path d="M-20 300 C 120 250, 220 330, 420 220 S 700 160, 900 240" stroke="#d4aa5c" stroke-width="10" fill="none" />
-            <path d="M180 -20 C 200 140, 160 300, 240 600" stroke="#d4aa5c" stroke-width="6" fill="none" />
+            <path d="M-20 300 C 120 250, 220 330, 420 220 S 700 160, 1400 240" stroke="#b9bdc3" stroke-width="10" fill="none" />
+            <path d="M380 -20 C 400 140, 360 300, 440 600" stroke="#b9bdc3" stroke-width="6" fill="none" />
           </svg>
-          <div class="relative grid size-16 place-items-center rounded-full bg-gold text-ink shadow-lg shadow-gold/30">
-            <Icon name="pin" class="size-8" />
+          <div class="relative grid size-16 place-items-center rounded-full border border-neon-2 bg-ink shadow-[0_0_18px_-2px_rgb(216_210_90/0.6)]">
+            <Icon name="pin" class="icon-on size-8" />
           </div>
-          <p class="relative font-display text-2xl uppercase">Barber Time</p>
-          <p class="relative text-mute">{ADDRESS_LINE1}</p>
-          <button type="button" data-map-load class="btn btn-gold relative">
+          <p class="relative font-display text-2xl uppercase text-bone">Barber Time</p>
+          <p class="relative text-silver">{ADDRESS_LINE1}</p>
+          <button type="button" data-map-load class="btn btn-primary relative">
             <Icon name="map" /><T k="visit.mapShow" />
           </button>
-          <T as="p" k="visit.mapNote" class="relative max-w-xs text-xs text-mute" />
+          <T as="p" k="visit.mapNote" class="relative max-w-xs text-xs text-silver" />
         </div>
       </div>
-      <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener" class="btn btn-ghost mt-4 w-full">
-        <Icon name="route" /><T k="visit.route" />
-      </a>
     </div>
   </div>
 </section>
+
+<script>
+  // „Otwarte teraz” wg godzin z karty (dane przykładowe), czas polski
+  const box = document.querySelector<HTMLElement>('[data-open-now]');
+  if (box) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Warsaw',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const get = (k: string) => parts.find((p) => p.type === k)?.value ?? '';
+    const day = get('weekday');
+    const mins = Number(get('hour')) * 60 + Number(get('minute'));
+    const open =
+      (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day) && mins >= 540 && mins < 1140) ||
+      (day === 'Sat' && mins >= 540 && mins < 900);
+    const label = box.querySelector<HTMLElement>('[data-open-label]')!;
+    const key = open ? 'visit.openNow' : 'visit.closedNow';
+    label.dataset.i18n = key;
+    const dict = JSON.parse(document.getElementById('i18n-dict')!.textContent || '{}');
+    const lang = document.documentElement.lang === 'uk' ? 'ua' : 'pl';
+    label.textContent = dict[lang][key];
+    box.classList.toggle('is-open', open);
+    box.hidden = false;
+  }
+</script>
+
+<style>
+  .open-now__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #55585f;
+  }
+  .open-now.is-open .open-now__dot {
+    background: var(--color-red);
+    box-shadow: 0 0 8px var(--color-red);
+  }
+</style>

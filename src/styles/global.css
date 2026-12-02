@@ -1,23 +1,28 @@
 @import 'tailwindcss';
 
 /*
- * Paleta: grafit z grafik hero + złoto z szyldu Barber Time (logo w Booksy),
- * przesunięte w stronę miedzi z oświetlenia scen Higgsfield.
+ * Paleta z logo Barber Time (60/30/10):
+ * 60% czerń i grafit, 30% neonowa żółć z logo (zmierzona z pliku: #D8D25A, rdzeń #EAE46C),
+ * akcenty srebro/chrom z grafik logo, 10% czerwień słupka barberskiego tylko punktowo.
  */
 @theme {
-  --color-ink: #0e0d0c;
-  --color-graphite: #151412;
-  --color-surface: #1c1a18;
-  --color-surface-2: #24211e;
-  --color-line: #34302b;
-  --color-mute: #a59d93;
-  --color-bone: #f4efe8;
-  --color-gold: #d4aa5c;
-  --color-gold-2: #e8c47e;
-  --color-copper: #b9733f;
+  --color-ink: #0b0b0c;
+  --color-graphite: #111214;
+  --color-surface: #16171a;
+  --color-surface-2: #1c1d21;
+  --color-line: #2c2e34;
+  --color-mute: #b9bdc3;
+  --color-silver: #b9bdc3;
+  --color-bone: #f3f4f6;
+  --color-neon: #d8d25a;
+  --color-neon-2: #eae46c;
+  --color-red: #e0362c;
+  /* ta sama czerwień, ciemniejsza: tło pod tekstem (biały tekst 5,5:1, WCAG AA) */
+  --color-red-deep: #c62d24;
 
   --font-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Sacramento', 'Brush Script MT', cursive;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -37,11 +42,11 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--color-gold);
+    background: var(--color-neon);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold-2);
+    outline: 2px solid var(--color-neon-2);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -74,23 +79,31 @@
   .btn:active {
     transform: scale(0.98);
   }
-  .btn-gold {
-    background: var(--color-gold);
+  .btn-primary {
+    background: var(--color-neon);
     color: var(--color-ink);
-    box-shadow: 0 10px 30px -10px rgb(212 170 92 / 0.55);
+    box-shadow:
+      0 0 0 1px rgb(234 228 108 / 0.6),
+      0 0 22px -4px rgb(216 210 90 / 0.55);
   }
-  .btn-gold:hover {
-    background: var(--color-gold-2);
+  /* najechanie: czerwień słupka barberskiego (biały tekst na #C62D24, kontrast 5,5:1) */
+  .btn-primary:hover {
+    background: var(--color-red-deep);
+    color: #fff;
+    box-shadow:
+      0 0 0 1px rgb(224 54 44 / 0.7),
+      0 0 22px -4px rgb(224 54 44 / 0.6);
   }
   .btn-ghost {
-    border: 1px solid rgb(244 239 232 / 0.25);
+    border: 1px solid rgb(185 189 195 / 0.45);
     color: var(--color-bone);
-    background: rgb(14 13 12 / 0.35);
+    background: rgb(11 11 12 / 0.45);
     backdrop-filter: blur(6px);
   }
   .btn-ghost:hover {
-    border-color: var(--color-gold);
-    color: var(--color-gold-2);
+    border-color: var(--color-neon);
+    color: var(--color-neon-2);
+    box-shadow: 0 0 18px -6px rgb(216 210 90 / 0.6);
   }
   .kicker {
     display: inline-flex;
@@ -100,7 +113,7 @@
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-neon);
   }
   .kicker::before {
     content: '';
@@ -119,12 +132,57 @@
   .sample-tag {
     display: inline-block;
     padding: 0.15rem 0.5rem;
-    border: 1px dashed rgb(212 170 92 / 0.6);
+    border: 1px dashed rgb(185 189 195 / 0.6);
     border-radius: 999px;
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-gold-2);
+    color: var(--color-silver);
+  }
+  /* Karta: osobny blok z zaokrągleniem 16 px i cieniem, ramka zapala się jak neon */
+  .card {
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: 0 14px 34px -18px rgb(0 0 0 / 0.85);
+    transition:
+      border-color 0.25s,
+      box-shadow 0.35s var(--ease-out-soft),
+      transform 0.35s var(--ease-out-soft);
+  }
+  .card-neon:hover,
+  .card-neon:focus-within,
+  .card-lit {
+    border-color: var(--color-neon-2);
+    box-shadow:
+      0 0 0 1px rgb(234 228 108 / 0.55),
+      0 0 18px -2px rgb(216 210 90 / 0.45),
+      inset 0 0 18px -8px rgb(216 210 90 / 0.4),
+      0 14px 34px -18px rgb(0 0 0 / 0.85);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card-neon:hover {
+      transform: translateY(-2px);
+    }
+  }
+  /* Ikony: kontur neonowy, srebrny; aktywne na żółto z poświatą */
+  .icon-neon {
+    color: var(--color-silver);
+    filter: drop-shadow(0 0 3px rgb(185 189 195 / 0.35));
+    transition: color 0.2s, filter 0.2s;
+  }
+  .icon-on,
+  a:hover > .icon-neon,
+  button:hover > .icon-neon,
+  .card-neon:hover .icon-neon {
+    color: var(--color-neon-2);
+    filter: drop-shadow(0 0 4px rgb(216 210 90 / 0.8));
+  }
+  .btn-primary .icon-neon,
+  .btn-primary:hover .icon-neon {
+    color: currentColor;
+    filter: none;
   }
 }
 
@@ -144,162 +202,367 @@
   }
 }
 
-/* Karty cennika: przechylenie 3D tylko na urządzeniach z kursorem. */
-.tilt {
-  transform-style: preserve-3d;
-  transition:
-    transform 0.35s var(--ease-out-soft),
-    border-color 0.25s,
-    background-color 0.25s;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tilt:hover {
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
-  }
-}
-
-/* ---------- HERO ---------- */
+/* ---------- HERO: neonowy szyld na betonowej ścianie ---------- */
 .hero {
   position: relative;
   height: 100svh;
-  min-height: 600px;
+  min-height: 640px;
   max-height: 1100px;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(60% 55% at 50% 0%, rgb(232 164 98 / 0.22), transparent 70%),
-    radial-gradient(90% 60% at 50% 100%, rgb(185 115 63 / 0.10), transparent 70%),
-    linear-gradient(180deg, #1a1714 0%, #110f0e 55%, #0c0b0a 100%);
+  background: #0b0b0c;
+  --neon-y: #d8d25a;
+  --neon-y-core: #fbf8c8;
+  --neon-s-core: #f4f6fa;
+  --tube-off: #45474d;
 }
-.hero-grain {
+/* Beton: szum (SVG feTurbulence), szalunkowe panele i otwory po ściągach, wszystko w CSS */
+.wall {
   position: absolute;
-  inset: 0;
+  inset: 0 0 22% 0;
   z-index: 0;
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: #1a1b1e;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.55) 0 3px, rgb(255 255 255 / 0.05) 3.5px, transparent 5px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.35) 0 1px, transparent 1px),
+    linear-gradient(0deg, rgb(0 0 0 / 0.35) 0 1px, transparent 1px);
+  background-size: 240px 120px;
+  background-position: 120px 60px, 0 0, 0 0;
 }
-.hero-beam {
-  position: absolute;
-  left: 50%;
-  top: -10%;
-  z-index: 0;
-  width: min(900px, 140vw);
-  height: 85%;
-  transform: translateX(-50%);
-  background: radial-gradient(50% 60% at 50% 0%, rgb(255 214 165 / 0.20), transparent 75%);
-  filter: blur(6px);
-  pointer-events: none;
-}
-.hero-word {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  top: 12%;
-  margin: 0;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 0.82;
-  letter-spacing: -0.01em;
-  font-size: clamp(6rem, 30vw, 20rem);
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(180deg, #f6e2bd 0%, #d4aa5c 45%, #8a5a2f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  user-select: none;
-  will-change: transform;
-}
-.hero-word span {
-  display: block;
-}
-@media (min-width: 768px) {
-  .hero-word {
-    top: 23%;
-    font-size: clamp(7rem, 14.5vw, 17rem);
-  }
-  .hero-word span {
-    display: inline;
-  }
-}
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 1.2s var(--ease-out-soft);
-  touch-action: pan-y;
-}
-.hero.is-3d .hero-canvas {
-  opacity: 1;
-}
-.hero-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.hero-backdrop img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.85;
-}
-/* przyciemnienie tła: jaśniej za fotelem, ciemno przy krawędziach i na dole */
-.hero-backdrop::after {
+/* szum betonu w pseudo-elemencie: tekstura nie jest kandydatem LCP */
+.wall::before {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(75% 65% at 50% 38%, rgb(14 11 9 / 0), rgb(14 11 9 / 0.6) 100%),
-    linear-gradient(180deg, rgb(14 11 9 / 0.3), rgb(14 11 9 / 0) 28%, rgb(14 11 9 / 0.85) 88%);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .52 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .32 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 220px 220px, 600px 600px;
 }
-.hero-poster {
+.wall::after {
+  /* winieta: ciemne brzegi, jaśniej za szyldem */
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
-  display: none;
+  background: radial-gradient(65% 60% at 50% 42%, transparent 30%, rgb(5 5 6 / 0.85) 100%);
 }
-.hero-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 70% 50%;
-}
-.hero.is-static .hero-poster {
-  display: block;
-}
-.hero.is-static .hero-word {
-  opacity: 0.9;
-  mix-blend-mode: normal;
-}
-.hero-shade {
+.floor {
   position: absolute;
   inset: auto 0 0 0;
-  z-index: 3;
-  height: 52%;
-  background: linear-gradient(180deg, transparent, rgb(12 11 10 / 0.85) 55%, #0e0d0c);
+  height: 22%;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 3px),
+    radial-gradient(40% 70% at 50% 0%, rgb(216 210 90 / 0.08), transparent),
+    radial-gradient(60% 120% at 50% 0%, #18191c, #0b0b0c 70%);
+}
+/* stała żółta poświata na ścianie wokół szyldu */
+.wall-halo {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 40%;
+  width: min(120vw, 980px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(216 210 90 / 0.22), rgb(216 210 90 / 0.07) 55%, transparent);
+  opacity: 0;
+  transition: opacity 1.2s ease;
   pointer-events: none;
 }
+/* blask podążający za kursorem */
+.wall-glow {
+  position: absolute;
+  z-index: 0;
+  left: calc(50% - 300px);
+  top: calc(42% - 300px);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(closest-side, rgb(234 228 108 / 0.16), transparent);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero.is-lit .wall-halo,
+.hero.is-lit .wall-glow {
+  opacity: 1;
+}
+
+.neon-stage {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 74px;
+  width: min(86vw, 400px);
+  transform: translateX(-50%);
+}
+@media (min-width: 768px) {
+  .neon-stage {
+    top: 88px;
+    width: min(46vh, 520px);
+  }
+}
+@media (min-width: 768px) and (min-height: 820px) {
+  .neon-stage {
+    width: min(56vh, 560px);
+  }
+}
+.neon-sign {
+  display: block;
+  margin: 0;
+  perspective: 900px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.neon-tilt {
+  display: block;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.neon-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.neon-mount circle {
+  fill: #2c2e33;
+  stroke: #55585f;
+  stroke-width: 1.5;
+}
+/* rurki: zgaszone szkło */
+.neon-svg .tube {
+  fill: none;
+  stroke: var(--tube-off);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.neon-svg .tube--thin {
+  stroke-width: 3.2;
+}
+.neon-svg .tube--text {
+  font-family: var(--font-script);
+  fill: var(--tube-off);
+  stroke: var(--tube-off);
+  stroke-width: 1.6;
+  paint-order: stroke;
+}
+.neon-svg--base .neon-el {
+  cursor: pointer;
+}
+/* świecące warstwy: każda nad zgaszonymi rurkami, włączana przez opacity (kompozycja na GPU) */
+.neon-tilt {
+  position: relative;
+}
+.neon-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+.neon-layer.is-on {
+  opacity: 1;
+}
+.neon-svg--lit[data-tone='y'] .tube,
+.neon-svg--reflection [data-tone='y'] .tube {
+  stroke: var(--neon-y-core);
+}
+.neon-svg--lit[data-tone='s'] .tube,
+.neon-svg--reflection [data-tone='s'] .tube {
+  stroke: var(--neon-s-core);
+}
+.neon-svg--lit[data-tone='y'] .tube--text,
+.neon-svg--reflection [data-tone='y'] .tube--text {
+  fill: var(--neon-y-core);
+}
+.neon-svg--lit[data-tone='s'] .tube--text,
+.neon-svg--reflection [data-tone='s'] .tube--text {
+  fill: var(--neon-s-core);
+}
+.neon-svg--reflection [data-tone='y'] .tube {
+  stroke: var(--neon-y);
+}
+.neon-layer.is-igniting {
+  animation: neon-ignite 0.52s steps(1, end);
+}
+.neon-layer.is-blink {
+  animation: neon-blink 0.42s steps(1, end);
+}
+[data-letter].is-flick {
+  animation: neon-letter 0.6s steps(1, end);
+}
+@keyframes neon-ignite {
+  0% { opacity: 0.15; }
+  12% { opacity: 1; }
+  22% { opacity: 0.25; }
+  34% { opacity: 1; }
+  48% { opacity: 0.45; }
+  60%, 100% { opacity: 1; }
+}
+@keyframes neon-blink {
+  0% { opacity: 0.2; }
+  25% { opacity: 1; }
+  50% { opacity: 0.35; }
+  75%, 100% { opacity: 1; }
+}
+@keyframes neon-letter {
+  0% { fill-opacity: 0.15; stroke-opacity: 0.15; }
+  15% { fill-opacity: 1; stroke-opacity: 1; }
+  30% { fill-opacity: 0.25; stroke-opacity: 0.25; }
+  45%, 100% { fill-opacity: 1; stroke-opacity: 1; }
+}
+
+/* odbicie na podłodze: odwrócona, rozmyta kopia (bez filtrów SVG) */
+.neon-reflection {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 100%;
+  margin-top: 30%;
+  transform: scaleY(-0.42);
+  transform-origin: top;
+  opacity: 0;
+  filter: blur(3px);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.35) 35%, transparent 70%);
+  mask-image: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.35) 35%, transparent 70%);
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+.hero.is-lit .neon-reflection {
+  opacity: 0.6;
+}
+@media (max-width: 767px) {
+  .neon-reflection {
+    display: none;
+  }
+}
+
+.neon-hint {
+  margin-top: 0.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--color-silver);
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.hero.is-lit .neon-hint {
+  opacity: 0;
+}
+
+/* włącznik na ścianie */
+.neon-switch {
+  position: absolute;
+  z-index: 3;
+  right: 1.25rem;
+  top: 62%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 64px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #2a2c31, #17181b);
+  border: 1px solid #3a3c42;
+  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  -webkit-tap-highlight-color: transparent;
+}
+.neon-switch__plate {
+  position: relative;
+  width: 16px;
+  height: 30px;
+  border-radius: 5px;
+  background: #0d0e10;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.9);
+}
+.neon-switch__lever {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 13px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #c9ccd2, #8a8e96);
+  transition: transform 0.18s var(--ease-out-soft);
+}
+.neon-switch[aria-pressed='true'] .neon-switch__lever {
+  transform: translateY(-13px);
+}
+.neon-switch__led {
+  position: absolute;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3a3c42;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.neon-switch[aria-pressed='true'] .neon-switch__led {
+  background: var(--color-neon-2);
+  box-shadow: 0 0 6px var(--color-neon);
+}
+@media (min-width: 768px) {
+  .neon-switch {
+    right: 2rem;
+    top: auto;
+    bottom: 168px;
+  }
+}
+
+/* słupek barberski 3D */
+.pole-link {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.25rem);
+  width: 34px;
+  height: 104px;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.pole-link.is-ready {
+  opacity: 1;
+}
+.pole-link.is-off {
+  display: none;
+}
+.pole-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (min-width: 768px) {
+  .pole-link {
+    left: auto;
+    top: auto;
+    right: -150px;
+    bottom: 6%;
+    width: 84px;
+    height: 280px;
+  }
+}
+
 .hero-content {
   position: absolute;
   z-index: 4;
   left: 0;
   right: 0;
   bottom: 0;
+  background: linear-gradient(180deg, transparent, rgb(11 11 12 / 0.75) 40%);
 }
-.drag-hint {
-  opacity: 0;
-  transition: opacity 0.6s;
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-tilt,
+  .wall-glow {
+    transform: none !important;
+  }
+  .neon-layer,
+  [data-letter] {
+    animation: none !important;
+  }
 }
-.hero.is-3d .drag-hint {
-  opacity: 1;
-}
+
 
 /* Galeria realizacji: na telefonie poziomy pasek ze scroll-snap. */
 .snap-row {
@@ -315,6 +578,6 @@
 }
 
 .stars {
-  color: var(--color-gold);
+  color: var(--color-neon);
   letter-spacing: 0.15em;
 }

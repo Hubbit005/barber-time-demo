@@ -14,22 +14,22 @@ import tools from '../assets/generated/narzedzia.jpg';
     alt=""
     loading="lazy"
     decoding="async"
-    class="absolute inset-0 -z-10 size-full object-cover object-center opacity-70"
+    class="absolute inset-0 -z-10 size-full object-cover object-center opacity-60 grayscale"
   />
   <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink"></div>
   <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent"></div>
 
   <div class="mx-auto max-w-7xl px-5 md:px-8">
-    <div class="max-w-xl rounded-3xl border border-white/10 bg-ink/70 p-6 backdrop-blur-md md:p-10" data-reveal>
+    <div class="card card-neon max-w-xl bg-ink/75 p-6 backdrop-blur-md md:p-10" data-reveal>
       <T as="p" k="barber.kicker" class="kicker" />
       <div class="mt-5 flex items-center gap-4">
-        <div class="grid size-16 shrink-0 place-items-center rounded-full border border-gold/50 bg-surface font-display text-3xl font-semibold text-gold" aria-hidden="true">W</div>
+        <div class="grid size-16 shrink-0 place-items-center rounded-full border border-neon-2 bg-ink font-script text-5xl text-neon-2 shadow-[0_0_16px_-2px_rgb(216_210_90/0.6),inset_0_0_10px_-4px_rgb(216_210_90/0.6)] [text-shadow:0_0_8px_rgb(216_210_90/0.8)]" aria-hidden="true">W</div>
         <div>
           <h2 id="barber-title" class="font-display text-4xl font-semibold uppercase leading-none tracking-wide md:text-5xl">Wiktoria</h2>
-          <T as="p" k="barber.role" class="mt-1 text-mute" />
+          <T as="p" k="barber.role" class="mt-1 text-silver" />
         </div>
       </div>
-      <T as="p" k="barber.bio" class="mt-6 text-lg leading-relaxed text-bone/90" />
+      <T as="p" k="barber.bio" class="mt-6 text-lg leading-relaxed text-bone" />
       <T as="p" k="barber.sample" class="sample-tag mt-4" />
       <div class="mt-7">
         <a href={INSTAGRAM} target="_blank" rel="noopener" class="btn btn-ghost">

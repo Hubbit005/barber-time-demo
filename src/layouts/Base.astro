@@ -1,12 +1,13 @@
 ---
 import '@fontsource-variable/oswald/wght.css';
 import '@fontsource-variable/inter/wght.css';
+import '@fontsource/sacramento/latin-400.css';
 import '../styles/global.css';
 import { dict, t } from '../data/i18n';
 import { getImage } from 'astro:assets';
-import heroDesktop from '../assets/generated/hero-desktop.jpg';
+import logo from '../assets/booksy/logo.jpg';
 
-const og = await getImage({ src: heroDesktop, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 78 });
+const og = await getImage({ src: logo, width: 1200, height: 630, fit: 'contain', background: '#000000', format: 'jpeg', quality: 80 });
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
@@ -17,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="robots" content="noindex, nofollow" />
     <title data-i18n="meta.title">{t('meta.title')}</title>
     <meta name="description" content={t('meta.desc')} data-i18n-attr="content:meta.desc" />
-    <meta name="theme-color" content="#0e0d0c" />
+    <meta name="theme-color" content="#0b0b0c" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <meta property="og:title" content={t('meta.title')} />
     <meta property="og:description" content={t('meta.desc')} />

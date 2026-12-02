@@ -1,0 +1,145 @@
+---
+/**
+ * Szyld neonowy Barber Time odtworzony z logo: każdy element to osobna warstwa (data-el),
+ * żeby mógł osobno świecić i mrugać. Rurki to kontury SVG; blask to filtry SVG
+ * (działają też w Safari, w przeciwieństwie do CSS drop-shadow na elementach SVG).
+ * variant="reflection" renderuje uproszczoną kopię do odbicia na podłodze (bez filtrów).
+ */
+interface Props {
+  /** base: zgaszone szare rurki (wszystkie elementy); lit: świecąca warstwa jednego elementu; reflection: odbicie */
+  mode: 'base' | 'lit' | 'reflection';
+  /** dla mode="lit": który element */
+  only?: string;
+  /** dla mode="lit": dołącz definicje filtrów blasku (raz na stronę) */
+  defs?: boolean;
+}
+const { mode, only, defs = false } = Astro.props;
+const main = mode === 'lit' && defs;
+const show = (name: string) => mode !== 'lit' || only === name;
+const id = (s: string) => `${s}-${mode}-${only ?? 'all'}`;
+
+// Zęby grzebienia i paski słupka generowane w kodzie
+const combTeeth = Array.from({ length: 15 }, (_, i) => `M${-96 + i * 11} 10v${i < 9 ? 38 : 30}`).join(' ');
+const poleStripes = Array.from({ length: 6 }, (_, i) => `M-40 ${-120 + i * 42} L40 ${-160 + i * 42}`).join(' ');
+const barber = [...'Barber'];
+const time = [...'Time'];
+---
+<svg
+  class:list={['neon-svg', `neon-svg--${mode}`, mode === 'lit' && 'neon-layer']}
+  data-el={mode === 'lit' ? only : undefined}
+  data-tone={mode === 'lit' ? (['ring', 'barber'].includes(only!) ? 'y' : 's') : undefined}
+  viewBox="0 0 640 640"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  {main && (
+    <defs>
+      {/* Neon: biały rdzeń + trzy warstwy kolorowej poświaty liczone z kształtu rurki */}
+      <filter id="glow-y" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="a1" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="a2" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="a3" />
+        <feFlood flood-color="#eae46c" result="c1" />
+        <feFlood flood-color="#d8d25a" flood-opacity="0.85" result="c2" />
+        <feFlood flood-color="#d8d25a" flood-opacity="0.5" result="c3" />
+        <feComposite in="c1" in2="a1" operator="in" result="g1" />
+        <feComposite in="c2" in2="a2" operator="in" result="g2" />
+        <feComposite in="c3" in2="a3" operator="in" result="g3" />
+        <feMerge>
+          <feMergeNode in="g3" /><feMergeNode in="g2" /><feMergeNode in="g1" /><feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="glow-s" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="a1" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="a2" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="a3" />
+        <feFlood flood-color="#e6eaf0" result="c1" />
+        <feFlood flood-color="#b9bdc3" flood-opacity="0.8" result="c2" />
+        <feFlood flood-color="#9aa6b8" flood-opacity="0.45" result="c3" />
+        <feComposite in="c1" in2="a1" operator="in" result="g1" />
+        <feComposite in="c2" in2="a2" operator="in" result="g2" />
+        <feComposite in="c3" in2="a3" operator="in" result="g3" />
+        <feMerge>
+          <feMergeNode in="g3" /><feMergeNode in="g2" /><feMergeNode in="g1" /><feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  )}
+  <defs>
+    <clipPath id={id('pole-clip')}><rect x="-28" y="-86" width="56" height="168" rx="8" /></clipPath>
+  </defs>
+
+  {/* Uchwyty szyldu na ścianie (zawsze zgaszone) */}
+  {mode === 'base' && <g class="neon-mount">
+    <circle cx="112" cy="345" r="5" /><circle cx="528" cy="345" r="5" />
+    <circle cx="320" cy="562" r="5" /><circle cx="210" cy="160" r="5" />
+  </g>}
+
+  {/* Okrąg (żółty) */}
+  {show('ring') && (
+  <g class="neon-el" data-el="ring" data-tone="y" filter={mode === 'lit' ? 'url(#glow-y)' : undefined}>
+    <circle class="tube" cx="320" cy="345" r="212" />
+    <circle class="tube tube--thin" cx="320" cy="345" r="198" />
+  </g>
+  )}
+
+  {/* Grzebień (srebro) */}
+  {show('comb') && (
+  <g class="neon-el" data-el="comb" data-tone="s" filter={mode === 'lit' ? 'url(#glow-s)' : undefined} transform="translate(214 196) rotate(-38)">
+    <path class="tube" d="M-104 -14 H96 a8 8 0 0 1 8 8 V10 H-104 a6 6 0 0 1 -6 -6 V-8 a6 6 0 0 1 6 -6 Z" />
+    <path class="tube tube--thin" d={combTeeth} />
+  </g>
+  )}
+
+  {/* Nożyczki (srebro) */}
+  {show('scissors') && (
+  <g class="neon-el" data-el="scissors" data-tone="s" filter={mode === 'lit' ? 'url(#glow-s)' : undefined} transform="translate(452 170) rotate(26)">
+    <path class="tube" d="M-6 40 L6 -112 L12 -110 L4 40" />
+    <path class="tube" d="M6 40 L-6 -112 L-12 -110 L-4 40" />
+    <ellipse class="tube" cx="-20" cy="68" rx="16" ry="24" />
+    <ellipse class="tube" cx="20" cy="68" rx="16" ry="24" />
+    <circle class="tube tube--thin" cx="0" cy="8" r="4" />
+    <path class="tube tube--thin" d="M-34 88 q-10 14 -2 26" />
+  </g>
+  )}
+
+  {/* Słupek barberski (srebro) */}
+  {show('pole') && (
+  <g class="neon-el" data-el="pole" data-tone="s" filter={mode === 'lit' ? 'url(#glow-s)' : undefined} transform="translate(322 168) rotate(-12)">
+    <path class="tube" d="M-30 -100 a30 26 0 0 1 60 0" />
+    <rect class="tube" x="-36" y="-102" width="72" height="14" rx="4" />
+    <rect class="tube" x="-28" y="-86" width="56" height="168" rx="8" />
+    <g clip-path={`url(#${id('pole-clip')})`}><path class="tube tube--thin" d={poleStripes} /></g>
+    <rect class="tube" x="-36" y="82" width="72" height="14" rx="4" />
+    <path class="tube tube--thin" d="M-14 96 v10 h28 v-10" />
+  </g>
+  )}
+
+  {/* Maszynka (srebro) z przewodem */}
+  {show('clipper') && (
+  <g class="neon-el" data-el="clipper" data-tone="s" filter={mode === 'lit' ? 'url(#glow-s)' : undefined} transform="translate(300 520)">
+    <rect class="tube" x="-44" y="-13" width="92" height="26" rx="12" />
+    <path class="tube tube--thin" d="M-44 -11 h-12 v22 h12 M-52 -7 v14 M-48 -7 v14" />
+    <path class="tube tube--thin" d="M48 0 c18 0 22 -10 32 -22 c8 -10 22 -12 28 -2 c6 12 -8 18 -14 8" />
+  </g>
+  )}
+
+  {/* Napis „Barber” (żółty), litery jako osobne tspan do mrugania pojedynczej litery */}
+  {show('barber') && (
+  <g class="neon-el" data-el="barber" data-tone="y" filter={mode === 'lit' ? 'url(#glow-y)' : undefined}>
+    <text class="tube tube--text" x="314" y="378" text-anchor="middle" font-size="168">
+      {barber.map((l, i) => <tspan data-letter={i}>{l}</tspan>)}
+    </text>
+  </g>
+  )}
+
+  {/* Napis „Time” (srebro, jak w logo) */}
+  {show('time') && (
+  <g class="neon-el" data-el="time" data-tone="s" filter={mode === 'lit' ? 'url(#glow-s)' : undefined}>
+    <text class="tube tube--text" x="338" y="470" text-anchor="middle" font-size="112">
+      {time.map((l, i) => <tspan data-letter={i}>{l}</tspan>)}
+    </text>
+  </g>
+  )}
+</svg>
