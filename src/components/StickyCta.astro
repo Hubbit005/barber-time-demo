@@ -1,0 +1,25 @@
+---
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { BOOKSY, PHONE_HREF } from '../data/business';
+---
+<div data-sticky-cta class="sticky-cta fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
+  <div class="flex gap-2">
+    <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-gold flex-1 text-base">
+      <Icon name="calendar" /><T k="cta.bookShort" />
+    </a>
+    <a href={PHONE_HREF} class="btn btn-ghost !px-0 w-[52px]" data-i18n-attr="aria-label:cta.call" aria-label="Zadzwoń">
+      <Icon name="phone" />
+    </a>
+  </div>
+</div>
+<style>
+  .sticky-cta {
+    background: linear-gradient(180deg, transparent, rgb(14 13 12 / 0.92) 40%);
+    transform: translateY(110%);
+    transition: transform 0.4s var(--ease-out-soft);
+  }
+  .sticky-cta:global(.is-visible) {
+    transform: none;
+  }
+</style>

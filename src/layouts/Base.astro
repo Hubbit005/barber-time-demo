@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/oswald/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import { dict, t } from '../data/i18n';
+import { getImage } from 'astro:assets';
+import heroDesktop from '../assets/generated/hero-desktop.jpg';
+
+const og = await getImage({ src: heroDesktop, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 78 });
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title data-i18n="meta.title">{t('meta.title')}</title>
+    <meta name="description" content={t('meta.desc')} data-i18n-attr="content:meta.desc" />
+    <meta name="theme-color" content="#0e0d0c" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={t('meta.title')} />
+    <meta property="og:description" content={t('meta.desc')} />
+    <meta property="og:image" content={new URL(og.src, Astro.site).href} />
+    <meta property="og:locale" content="pl_PL" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('bt-lang') === 'ua') document.documentElement.lang = 'uk';
+      } catch (e) {}
+    </script>
+    <script type="application/json" id="i18n-dict" set:html={JSON.stringify(dict)} />
+  </head>
+  <body class="bg-ink text-bone">
+    <slot />
+  </body>
+</html>
+
+<script>
+  import './../scripts/i18n-client';
+  import './../scripts/ui';
+</script>

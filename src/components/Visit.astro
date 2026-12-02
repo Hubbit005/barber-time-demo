@@ -1,0 +1,80 @@
+---
+import T from './T.astro';
+import Icon from './Icon.astro';
+import { ADDRESS_LINE1, ADDRESS_LINE2, MAPS_DIRECTIONS, MAPS_EMBED, PHONE_DISPLAY, PHONE_HREF } from '../data/business';
+import { t } from '../data/i18n';
+---
+<section id="dojazd" class="bg-graphite py-20 md:py-28" aria-labelledby="visit-title">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[1fr_1.15fr] md:gap-14 md:px-8">
+    <div data-reveal>
+      <T as="p" k="visit.kicker" class="kicker" />
+      <T as="h2" k="visit.title" id="visit-title" class="h2 mt-3" />
+      <T as="p" k="visit.since" class="mt-3 text-mute" />
+
+      <dl class="mt-8 space-y-6">
+        <div class="pl-10">
+          <dt class="relative text-xs uppercase tracking-[0.18em] text-mute"><Icon name="pin" class="absolute -left-10 -top-0.5 size-6 text-gold" /><T k="visit.address" /></dt>
+          <dd class="mt-1 text-lg">{ADDRESS_LINE1}<br />{ADDRESS_LINE2}</dd>
+        </div>
+        <div class="pl-10">
+          <dt class="relative text-xs uppercase tracking-[0.18em] text-mute"><Icon name="phone" class="absolute -left-10 -top-0.5 size-6 text-gold" /><T k="visit.phone" /></dt>
+          <dd class="mt-1"><a href={PHONE_HREF} class="inline-flex min-h-12 items-center text-2xl font-semibold text-bone hover:text-gold-2">{PHONE_DISPLAY}</a></dd>
+        </div>
+        <div class="pl-10">
+            <dt class="relative text-xs uppercase tracking-[0.18em] text-mute"><Icon name="clock" class="absolute -left-10 -top-0.5 size-6 text-gold" /><T k="visit.hours" /><span class="text-gold">*</span></dt>
+            <dd class="mt-2 max-w-xs">
+              <table class="w-full text-lg">
+                <tbody>
+                  <tr><T as="th" k="visit.monfri" scope="row" class="py-1 pr-6 text-left font-normal" /><td class="py-1 text-right">9:00–19:00</td></tr>
+                  <tr><T as="th" k="visit.sat" scope="row" class="py-1 pr-6 text-left font-normal" /><td class="py-1 text-right">9:00–15:00</td></tr>
+                  <tr class="text-mute"><T as="th" k="visit.sun" scope="row" class="py-1 pr-6 text-left font-normal" /><T as="td" k="visit.closed" class="py-1 text-right" /></tr>
+                </tbody>
+              </table>
+              <T as="p" k="visit.sample" class="mt-2 text-xs text-gold-2/80" />
+            </dd>
+        </div>
+      </dl>
+
+      <ul class="mt-8 flex flex-wrap gap-2">
+        <li class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm"><Icon name="parking" class="size-4 text-gold" /><T k="visit.parking" /></li>
+        <li class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm"><Icon name="kid" class="size-4 text-gold" /><T k="visit.kids" /></li>
+        <li class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm"><Icon name="shield" class="size-4 text-gold" /><T k="visit.clean" /></li>
+      </ul>
+    </div>
+
+    <div data-reveal style="--d:120ms">
+      <div
+        class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface sm:aspect-[4/3] md:aspect-auto md:h-full md:min-h-[460px]"
+        data-map
+        data-src={MAPS_EMBED}
+        data-title={t('visit.mapTitle')}
+        data-i18n-attr="data-title:visit.mapTitle"
+      >
+        <div data-map-placeholder class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+          <svg class="absolute inset-0 size-full opacity-[0.12]" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M36 0H0v36" fill="none" stroke="#d4aa5c" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+            <path d="M-20 300 C 120 250, 220 330, 420 220 S 700 160, 900 240" stroke="#d4aa5c" stroke-width="10" fill="none" />
+            <path d="M180 -20 C 200 140, 160 300, 240 600" stroke="#d4aa5c" stroke-width="6" fill="none" />
+          </svg>
+          <div class="relative grid size-16 place-items-center rounded-full bg-gold text-ink shadow-lg shadow-gold/30">
+            <Icon name="pin" class="size-8" />
+          </div>
+          <p class="relative font-display text-2xl uppercase">Barber Time</p>
+          <p class="relative text-mute">{ADDRESS_LINE1}</p>
+          <button type="button" data-map-load class="btn btn-gold relative">
+            <Icon name="map" /><T k="visit.mapShow" />
+          </button>
+          <T as="p" k="visit.mapNote" class="relative max-w-xs text-xs text-mute" />
+        </div>
+      </div>
+      <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener" class="btn btn-ghost mt-4 w-full">
+        <Icon name="route" /><T k="visit.route" />
+      </a>
+    </div>
+  </div>
+</section>
