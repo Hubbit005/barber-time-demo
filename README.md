@@ -7,7 +7,10 @@ Adres po wdrożeniu: https://hubbit005.github.io/barber-time-demo/
 
 ## Technologia
 - Astro 5 + Tailwind 4, strona statyczna.
-- Three.js: fotel barberski zbudowany z prymitywów (`src/scripts/hero3d.ts`), ładowany leniwie po zdarzeniu `load`.
+- Three.js: realistyczny fotel barberski, model GLB wygenerowany w Higgsfield (Meshy), skompresowany gltf-transform (meshopt + WebP):
+  `public/models/fotel.glb` (desktop, tekstury 2048 px, 1,5 MB) i `public/models/fotel-mobile.glb` (telefon, 1024 px, uproszczona siatka, 0,8 MB).
+  Scena w `src/scripts/hero3d.ts`, ładowana leniwie po zdarzeniu `load`.
+- Tło sceny: rozmyte i przyciemnione wnętrze salonu, wycięte z tła zdjęć realizacji w Booksy (`src/assets/booksy/salon-tlo-*.jpg`).
 - PL / UA: słownik w `src/data/i18n.ts`, bez bibliotek i18n.
 - Dane firmy i cennik: `src/data/business.ts`.
 

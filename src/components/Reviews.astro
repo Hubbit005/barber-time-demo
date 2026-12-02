@@ -5,7 +5,6 @@ import { BOOKSY } from '../data/business';
 const reviews = [
   { name: 'Artur', q: 'reviews.q1', m: 'reviews.m11' },
   { name: 'Tomasz', q: 'reviews.q2', m: 'reviews.m11' },
-  { name: 'Wojciech', q: 'reviews.q3', m: 'reviews.m10' },
 ] as const;
 ---
 <section id="opinie" class="border-y border-line/60 bg-graphite py-20 md:py-28" aria-labelledby="reviews-title">
@@ -15,7 +14,7 @@ const reviews = [
       <T as="h2" k="reviews.title" id="reviews-title" class="h2 mt-3" />
     </div>
 
-    <ul class="mt-10 grid gap-4 md:grid-cols-3">
+    <ul class="mt-10 grid gap-4 md:grid-cols-2">
       {reviews.map((r, i) => (
         <li data-reveal style={`--d:${i * 90}ms`}>
           <figure class="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 md:p-7">
