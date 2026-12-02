@@ -7,20 +7,17 @@ Adres po wdrożeniu: https://hubbit005.github.io/barber-time-demo/
 
 ## Technologia
 - Astro 5 + Tailwind 4, strona statyczna.
-- Three.js: realistyczny fotel barberski, model GLB wygenerowany w Higgsfield (Meshy), skompresowany gltf-transform (meshopt + WebP):
-  `public/models/fotel.glb` (desktop, tekstury 2048 px, 1,5 MB) i `public/models/fotel-mobile.glb` (telefon, 1024 px, uproszczona siatka, 0,8 MB).
-  Scena w `src/scripts/hero3d.ts`, ładowana leniwie po zdarzeniu `load`.
-- Tło sceny: rozmyte i przyciemnione wnętrze salonu, wycięte z tła zdjęć realizacji w Booksy (`src/assets/booksy/salon-tlo-*.jpg`).
+- Hero: interaktywny neonowy szyld odtworzony z logo (`src/components/NeonSign.astro`, `src/scripts/neon.ts`).
+  Każdy element (okrąg, słupek, grzebień, nożyczki, maszynka, napis „Barber”, napis „Time”) to osobna warstwa SVG
+  z własnym blaskiem (filtry SVG liczone raz, migotanie przez `opacity` na GPU). Ściana z betonu w CSS.
+  Neon startuje zgaszony, zapala się po kliknięciu lub dotyku (z cichym brzęczeniem z Web Audio) albo sam po 3 s.
+- Słupek barberski 3D (Three.js, `src/scripts/pole3d.ts`) ładowany leniwie; na renderze programowym (bez GPU)
+  i przy `prefers-reduced-motion` pokazuje jedną nieruchomą klatkę. `?3d` w adresie wymusza animację.
+- Paleta z logo (60/30/10): czerń i grafit, neonowa żółć #D8D25A (zmierzona z logo), srebro #B9BDC3,
+  czerwień słupka #E0362C punktowo (tło pod tekstem #C62D24 dla kontrastu AA).
+- Model 3D fotela (Higgsfield, Meshy) zostaje w `public/models/` do ewentualnego użycia w sekcji „Barberka”.
 - PL / UA: słownik w `src/data/i18n.ts`, bez bibliotek i18n.
 - Dane firmy i cennik: `src/data/business.ts`.
-
-## Scena 3D i wersja statyczna
-Statyczny obraz (grafika Higgsfield) pokazuje się, gdy:
-- włączone jest `prefers-reduced-motion`,
-- brak WebGL albo WebGL działa programowo (bez GPU),
-- pierwsze klatki renderują się wolniej niż ok. 14 FPS.
-
-Parametr `?3d` w adresie wymusza scenę 3D (np. `.../barber-time-demo/?3d`).
 
 ## Uruchomienie
 ```bash

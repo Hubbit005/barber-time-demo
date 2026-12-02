@@ -1,70 +1,54 @@
 ---
-import { getImage } from 'astro:assets';
 import T from './T.astro';
 import Icon from './Icon.astro';
+import NeonSign from './NeonSign.astro';
 import { BOOKSY, PHONE_HREF } from '../data/business';
-import heroDesktop from '../assets/generated/hero-desktop.jpg';
-import heroMobile from '../assets/generated/hero-mobile.jpg';
-import salonDesk from '../assets/booksy/salon-tlo-desktop.jpg';
-import salonMob from '../assets/booksy/salon-tlo-mobile.jpg';
-
-// Statyczny zapas sceny 3D (grafiki Higgsfield): AVIF + WebP, osobno telefon i desktop.
-const build = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
-  (await Promise.all(widths.map((w) => getImage({ src, width: w, format, quality: format === 'avif' ? 55 : 72 }))))
-    .map((img, i) => `${img.src} ${widths[i]}w`)
-    .join(', ');
-const mob = [540, 828, 1080];
-const desk = [1024, 1600, 2400];
-const fallbackImg = await getImage({ src: heroDesktop, width: 1600, format: 'jpeg', quality: 72 });
-const sets = {
-  mobAvif: await build(heroMobile, mob, 'avif'),
-  mobWebp: await build(heroMobile, mob, 'webp'),
-  deskAvif: await build(heroDesktop, desk, 'avif'),
-  deskWebp: await build(heroDesktop, desk, 'webp'),
-  // Tło sceny: rozmyte wnętrze salonu (fragment tła realizacji z Booksy)
-  salonMobAvif: await build(salonMob, [414, 828], 'avif'),
-  salonMobWebp: await build(salonMob, [414, 828], 'webp'),
-  salonDeskAvif: await build(salonDesk, [960, 1920], 'avif'),
-  salonDeskWebp: await build(salonDesk, [960, 1920], 'webp'),
-};
-const salonFallback = await getImage({ src: salonDesk, width: 1280, format: 'jpeg', quality: 70 });
 ---
 <section id="top" class="hero" data-hero aria-labelledby="hero-title">
-  <picture class="hero-backdrop" aria-hidden="true">
-    <source media="(max-width: 767px)" type="image/avif" srcset={sets.salonMobAvif} sizes="100vw" />
-    <source media="(max-width: 767px)" type="image/webp" srcset={sets.salonMobWebp} sizes="100vw" />
-    <source type="image/avif" srcset={sets.salonDeskAvif} sizes="100vw" />
-    <source type="image/webp" srcset={sets.salonDeskWebp} sizes="100vw" />
-    <img src={salonFallback.src} alt="" decoding="async" width="1280" height="720" />
-  </picture>
-  <picture class="hero-poster" aria-hidden="true">
-    <source media="(max-width: 767px)" type="image/avif" srcset={sets.mobAvif} sizes="100vw" />
-    <source media="(max-width: 767px)" type="image/webp" srcset={sets.mobWebp} sizes="100vw" />
-    <source type="image/avif" srcset={sets.deskAvif} sizes="100vw" />
-    <source type="image/webp" srcset={sets.deskWebp} sizes="100vw" />
-    <img src={fallbackImg.src} alt="" loading="lazy" decoding="async" width="1600" height="905" />
-  </picture>
-  <div class="hero-beam"></div>
-  <div class="hero-grain"></div>
+  {/* Ściana z betonu (CSS) i podłoga */}
+  <div class="wall" aria-hidden="true"></div>
+  <div class="wall-halo" aria-hidden="true"></div>
+  <div class="wall-glow" data-wall-glow aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
 
-  <h1 id="hero-title" class="hero-word" data-hero-word aria-label="Barber Time">
-    <span aria-hidden="true">Barber</span> <span aria-hidden="true">Time</span>
-  </h1>
+  <div class="neon-stage">
+    <h1 id="hero-title" class="neon-sign" data-neon role="img" aria-label="Barber Time">
+      <span class="neon-tilt" data-neon-tilt>
+        {/* zgaszone rurki + osobna, świecąca warstwa dla każdego elementu (blask liczony raz, migotanie na GPU) */}
+        <NeonSign mode="base" />
+        {['ring', 'pole', 'comb', 'scissors', 'clipper', 'barber', 'time'].map((name, i) => (
+          <NeonSign mode="lit" only={name} defs={i === 0} />
+        ))}
+      </span>
+    </h1>
+    <div class="neon-reflection" aria-hidden="true" data-neon-reflection>
+      <NeonSign mode="reflection" />
+    </div>
+    <T as="p" k="neon.hint" class="neon-hint" data-neon-hint />
 
-  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
-  <div class="hero-shade"></div>
+    {/* Słupek barberski 3D: wskaźnik przewijania do cennika, ładowany leniwie */}
+    <a href="#cennik" class="pole-link" data-pole data-i18n-attr="aria-label:hero.scroll" aria-label="Przewiń do cennika">
+      <canvas class="pole-canvas" data-pole-canvas aria-hidden="true"></canvas>
+    </a>
+  </div>
+
+  {/* Włącznik na ścianie */}
+  <button type="button" class="neon-switch" data-neon-switch aria-pressed="false" data-i18n-attr="aria-label:neon.switch" aria-label="Włącznik neonu">
+    <span class="neon-switch__plate"><span class="neon-switch__lever"></span></span>
+    <span class="neon-switch__led" aria-hidden="true"></span>
+  </button>
 
   <div class="hero-content">
     <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 pb-8 md:flex-row md:items-end md:justify-between md:px-8 md:pb-12">
       <div class="max-w-md">
         <T as="p" k="hero.lead" class="text-xl font-medium leading-snug text-bone md:text-2xl" />
-        <a href={BOOKSY} target="_blank" rel="noopener" class="mt-3 inline-flex min-h-12 items-center gap-2 text-sm text-bone/80 hover:text-gold-2">
+        <a href={BOOKSY} target="_blank" rel="noopener" class="mt-3 inline-flex min-h-12 items-center gap-2 text-sm text-silver hover:text-neon-2">
           <span class="stars text-base" aria-hidden="true">★★★★★</span>
           <T k="hero.rating" />
         </a>
       </div>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-gold text-base">
+        <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-primary text-base">
           <Icon name="calendar" /><T k="cta.book" />
         </a>
         <a href={PHONE_HREF} class="btn btn-ghost text-base">
@@ -72,41 +56,21 @@ const salonFallback = await getImage({ src: salonDesk, width: 1280, format: 'jpe
         </a>
       </div>
     </div>
-    <T as="p" k="hero.drag" class="drag-hint pointer-events-none absolute left-0 right-0 -top-7 text-center text-[11px] tracking-wide text-bone/55 md:hidden" />
   </div>
 </section>
 
 <script>
+  import { initNeon } from '../scripts/neon';
   const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ?3d wymusza scenę (test bez GPU, prezentacja na słabszym sprzęcie)
-  const force = new URLSearchParams(location.search).has('3d');
-  // WebGL dostępny i sprzętowy? Renderer programowy (SwiftShader, llvmpipe) nie da płynnej sceny.
-  const glOk = (() => {
-    try {
-      const c = document.createElement('canvas');
-      const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null;
-      if (!gl) return false;
-      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-      const name = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return !/swiftshader|llvmpipe|software|basic render/i.test(name);
-    } catch {
-      return false;
-    }
-  })();
+  initNeon(hero);
 
-  if (!force && (reduce || !glOk)) {
-    hero.classList.add('is-static');
-  } else {
-    // Scena 3D ładowana leniwie: po zdarzeniu load i w wolnej chwili przeglądarki.
-    const start = () =>
-      import('../scripts/hero3d')
-        .then((m) => m.initHero(hero, force))
-        .catch(() => hero.classList.add('is-static'));
-    const idle = (fn: () => void) =>
-      'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200);
-    if (document.readyState === 'complete') idle(start);
-    else addEventListener('load', () => idle(start), { once: true });
-  }
+  // Słupek 3D: dopiero po załadowaniu strony i w wolnej chwili przeglądarki
+  const pole = hero.querySelector<HTMLElement>('[data-pole]')!;
+  const start = () =>
+    import('../scripts/pole3d').then((m) => m.initPole(pole)).catch(() => pole.classList.add('is-off'));
+  const idle = (fn: () => void) =>
+    'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300);
+  if (!('WebGLRenderingContext' in window)) pole.classList.add('is-off');
+  else if (document.readyState === 'complete') idle(start);
+  else addEventListener('load', () => idle(start), { once: true });
 </script>

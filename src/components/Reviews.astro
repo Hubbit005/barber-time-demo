@@ -14,29 +14,29 @@ const reviews = [
       <T as="h2" k="reviews.title" id="reviews-title" class="h2 mt-3" />
     </div>
 
-    <ul class="mt-10 grid gap-4 md:grid-cols-2">
+    <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:gap-6">
       {reviews.map((r, i) => (
         <li data-reveal style={`--d:${i * 90}ms`}>
-          <figure class="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 md:p-7">
-            <div class="flex gap-0.5 text-gold" role="img" aria-label="5/5">
-              {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="size-5" />)}
+          <figure class="card card-neon flex h-full flex-col p-6 md:p-8">
+            <div class="flex gap-0.5 text-neon drop-shadow-[0_0_4px_rgb(216_210_90/0.6)]" role="img" aria-label="5/5">
+              {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="icon-on size-5" />)}
             </div>
-            <blockquote class="mt-5 flex-1 font-display text-2xl font-normal leading-snug md:text-[1.7rem]" lang="pl">
+            <blockquote class="mt-5 flex-1 font-display text-3xl font-normal leading-snug text-bone md:text-4xl" lang="pl">
               „<T k={r.q} />”
             </blockquote>
             <figcaption class="mt-6 flex items-center justify-between text-sm">
               <span class="font-semibold text-bone">{r.name}</span>
-              <T k={r.m} class="text-mute" />
+              <T k={r.m} class="text-silver" />
             </figcaption>
           </figure>
         </li>
       ))}
     </ul>
 
-    <div class="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-gold/30 bg-ink/50 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8" data-reveal>
+    <div class="card card-neon mt-5 flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8 lg:mt-6" data-reveal>
       <div>
-        <p class="font-display text-4xl uppercase md:text-5xl"><T k="reviews.summary" /></p>
-        <T as="p" k="reviews.five" class="mt-1 text-mute" />
+        <p class="font-display text-4xl uppercase text-neon md:text-5xl"><T k="reviews.summary" /></p>
+        <T as="p" k="reviews.five" class="mt-1 text-silver" />
       </div>
       <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-ghost">
         <T k="reviews.cta" /><Icon name="arrow" class="size-4" />

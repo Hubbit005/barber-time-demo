@@ -22,7 +22,8 @@ export const dict = {
     'hero.lead': 'Barbershop przy Chrobrego 29. Fade, broda, klasyka.',
     'hero.rating': '<strong>4,9</strong> · 296 opinii w Booksy',
     'hero.scroll': 'Przewiń do cennika',
-    'hero.drag': 'Przesuń palcem, aby obrócić fotel',
+    'neon.hint': 'Dotknij, żeby zapalić',
+    'neon.switch': 'Włącznik neonu',
 
     'prices.kicker': 'Usługi i cennik',
     'prices.title': 'Cennik',
@@ -85,7 +86,7 @@ export const dict = {
     'gift.text':
       'Karta podarunkowa na usługi Barber Time. Kupisz ją w Booksy w kilka minut i wręczysz od razu.',
     'gift.cta': 'Kup kartę podarunkową w Booksy',
-    'gift.alt': 'Czarny bon podarunkowy Barber Time z miedzianym napisem, brzytwa i grzebień',
+    'gift.alt': 'Czarny bon podarunkowy Barber Time ze srebrnym napisem, brzytwa i grzebień',
 
     'visit.kicker': 'Informacje i dojazd',
     'visit.title': 'Chrobrego 29',
@@ -98,6 +99,8 @@ export const dict = {
     'visit.sun': 'Niedziela',
     'visit.closed': 'nieczynne',
     'visit.sample': '* dane przykładowe',
+    'visit.openNow': 'Otwarte teraz',
+    'visit.closedNow': 'Teraz zamknięte',
     'visit.parking': 'Parking',
     'visit.kids': 'Przyjazne dla dzieci',
     'visit.clean': 'Dezynfekcja stanowiska po każdej wizycie',
@@ -106,8 +109,8 @@ export const dict = {
     'visit.route': 'Wyznacz trasę',
     'visit.mapTitle': 'Mapa: Barber Time, ul. Bolesława Chrobrego 29, Gorzów Wielkopolski',
 
-    'footer.model': 'Model 3D fotela: wygenerowany w Higgsfield (Meshy). Tło sceny: wnętrze salonu ze zdjęć w Booksy.',
-    'footer.graphics': 'Grafiki fotela, bonu i narzędzi: wygenerowane w Higgsfield. Zdjęcia realizacji: profil Barber Time w Booksy.',
+    'footer.model': 'Szyld neonowy i słupek 3D: wykonane w kodzie (SVG, Three.js) na podstawie logo Barber Time z Booksy.',
+    'footer.graphics': 'Grafiki bonu i narzędzi: wygenerowane w Higgsfield. Zdjęcia realizacji: profil Barber Time w Booksy.',
     'footer.demo': 'Projekt demonstracyjny: Hubert Skonieczny',
   },
 
@@ -129,7 +132,8 @@ export const dict = {
     'hero.lead': 'Барбершоп на Хробрего, 29. Фейд, борода, класика.',
     'hero.rating': '<strong>4,9</strong> · 296 відгуків у Booksy',
     'hero.scroll': 'Перейти до цін',
-    'hero.drag': 'Проведіть пальцем, щоб повернути крісло',
+    'neon.hint': 'Торкніться, щоб увімкнути',
+    'neon.switch': 'Вимикач неону',
 
     'prices.kicker': 'Послуги та ціни',
     'prices.title': 'Ціни',
@@ -192,7 +196,7 @@ export const dict = {
     'gift.text':
       'Подарункова карта на послуги Barber Time. Купити її можна в Booksy за кілька хвилин і одразу подарувати.',
     'gift.cta': 'Купити подарункову карту в Booksy',
-    'gift.alt': 'Чорний подарунковий сертифікат Barber Time з мідним написом, бритва і гребінець',
+    'gift.alt': 'Чорний подарунковий сертифікат Barber Time зі срібним написом, бритва і гребінець',
 
     'visit.kicker': 'Інформація та як дістатися',
     'visit.title': 'Хробрего, 29',
@@ -205,6 +209,8 @@ export const dict = {
     'visit.sun': 'Неділя',
     'visit.closed': 'вихідний',
     'visit.sample': '* дані для прикладу',
+    'visit.openNow': 'Зараз відчинено',
+    'visit.closedNow': 'Зараз зачинено',
     'visit.parking': 'Парковка',
     'visit.kids': 'Підходить для дітей',
     'visit.clean': 'Дезінфекція робочого місця після кожного візиту',
@@ -213,8 +219,8 @@ export const dict = {
     'visit.route': 'Прокласти маршрут',
     'visit.mapTitle': 'Карта: Barber Time, вул. Болеслава Хробрего, 29, Гожув-Великопольський',
 
-    'footer.model': '3D-модель крісла: згенерована в Higgsfield (Meshy). Тло сцени: інтер’єр салону з фото в Booksy.',
-    'footer.graphics': 'Графіка крісла, сертифіката й інструментів: згенерована в Higgsfield. Фото робіт: профіль Barber Time у Booksy.',
+    'footer.model': 'Неонова вивіска і 3D-стовпчик: створені в коді (SVG, Three.js) на основі логотипа Barber Time з Booksy.',
+    'footer.graphics': 'Графіка сертифіката й інструментів: згенерована в Higgsfield. Фото робіт: профіль Barber Time у Booksy.',
     'footer.demo': 'Демонстраційний проєкт: Hubert Skonieczny',
   },
 } as const;
