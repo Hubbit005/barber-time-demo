@@ -8,6 +8,7 @@ import {
   CanvasTexture,
   EquirectangularReflectionMapping,
   MeshPhongMaterial,
+  MixOperation,
   CylinderGeometry,
   DirectionalLight,
   Group,
@@ -103,8 +104,8 @@ export function initPole(host: HTMLElement) {
   scene.add(key);
 
   const camera = new PerspectiveCamera(22, 1, 0.1, 30);
-  camera.position.set(0, 0.2, 9);
-  camera.lookAt(0, 0, 0);
+  camera.position.set(0, 0.5, 11.5);
+  camera.lookAt(0, 0.25, 0);
 
   const pole = new Group();
   scene.add(pole);
@@ -117,11 +118,11 @@ export function initPole(host: HTMLElement) {
   pole.add(inner);
   const glass = new Mesh(
     new CylinderGeometry(0.5, 0.5, 2.4, 48, 1, true),
-    new MeshPhongMaterial({ color: '#ffffff', transparent: true, opacity: 0.18, shininess: 120, specular: '#ffffff', envMap: env, reflectivity: 0.5 }),
+    new MeshPhongMaterial({ color: '#ffffff', transparent: true, opacity: 0.16, shininess: 140, specular: '#ffffff', envMap: env, combine: MixOperation, reflectivity: 0.35 }),
   );
   pole.add(glass);
 
-  const chrome = new MeshPhongMaterial({ color: '#2a2c31', specular: '#ffffff', shininess: 90, envMap: env, reflectivity: 0.95 });
+  const chrome = new MeshPhongMaterial({ color: '#c3c7cd', specular: '#ffffff', shininess: 120, envMap: env, combine: MixOperation, reflectivity: 0.6 });
   const ring = new CylinderGeometry(0.6, 0.6, 0.18, 48);
   const top = new Mesh(ring, chrome);
   top.position.y = 1.29;
