@@ -3,10 +3,6 @@ import T from './T.astro';
 import Icon from './Icon.astro';
 import NeonSign from './NeonSign.astro';
 import { BOOKSY, PHONE_HREF } from '../data/business';
-const reviews = [
-  { name: 'Artur', q: 'reviews.q1' },
-  { name: 'Tomasz', q: 'reviews.q2' },
-] as const;
 ---
 <section id="top" class="hero theme-abyss" data-hero aria-labelledby="hero-title">
   {/* Tło: wolno przechodzący gradient (bordo, grafit, bursztyn) i subtelne kształty z paralaksą. Tylko CSS + lekki JS. */}
@@ -58,22 +54,19 @@ const reviews = [
           <Icon name="phone" /><T k="cta.call" />
         </a>
       </div>
-      <a href={BOOKSY} target="_blank" rel="noopener" class="hero-rating" data-intro>
-        <T k="hero.rating" />
+      {/* Jedna karta oceny, klikalna: prowadzi do opinii w Booksy */}
+      <a href={BOOKSY} target="_blank" rel="noopener" class="hero-score card" data-intro>
+        <span class="hero-score__num">4,9</span>
+        <T k="hero.scoreSr" class="sr-only" />
+        <span class="hero-score__body">
+          <span class="flex gap-0.5 text-amber" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="icon-on size-4" />)}
+          </span>
+          <T k="hero.reviews" class="hero-score__count" />
+          <T k="hero.five" class="hero-score__five" />
+        </span>
+        <Icon name="arrow" class="hero-score__arrow size-5" />
       </a>
-      <ul class="hero-reviews">
-        {reviews.map((r, i) => (
-          <li class="hero-review" style={`--i:${i}`} data-intro>
-            <figure class="card p-5">
-              <div class="flex gap-0.5 text-amber" role="img" aria-label="5/5">
-                {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="icon-on size-4" />)}
-              </div>
-              <blockquote class="mt-2 font-display text-xl font-bold italic leading-snug text-fg" lang="pl">„<T k={r.q} />”</blockquote>
-              <figcaption class="mt-2 text-sm font-semibold text-fg-muted">{r.name} · Booksy</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
     </div>
   </div>
 </section>

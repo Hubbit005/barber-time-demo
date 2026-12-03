@@ -21,7 +21,9 @@ export const dict = {
 
     'hero.title': 'Czas na świeży fade.',
     'hero.sub': 'Skin fade, broda i klasyczne strzyżenie. 285&nbsp;klientów dało nam pięć gwiazdek.',
-    'hero.rating': '<strong>4,9</strong> <span class="text-amber" aria-hidden="true">★</span> · 296 opinii w Booksy',
+    'hero.scoreSr': 'na 5.',
+    'hero.reviews': '296 opinii w Booksy',
+    'hero.five': '285 ocen 5/5',
     'neon.hintClick': 'kliknij w neon',
     'neon.hintTap': 'dotknij neonu',
     'neon.label': 'Neon Barber Time: włącz lub wyłącz',
@@ -128,7 +130,9 @@ export const dict = {
 
     'hero.title': 'Час на свіжий фейд.',
     'hero.sub': 'Скін фейд, борода і класична стрижка. 285&nbsp;клієнтів поставили нам п’ять зірок.',
-    'hero.rating': '<strong>4,9</strong> <span class="text-amber" aria-hidden="true">★</span> · 296 відгуків у Booksy',
+    'hero.scoreSr': 'з 5.',
+    'hero.reviews': '296 відгуків у Booksy',
+    'hero.five': '285 оцінок 5/5',
     'neon.hintClick': 'натисніть на неон',
     'neon.hintTap': 'торкніться неону',
     'neon.label': 'Неон Barber Time: увімкнути або вимкнути',

@@ -67,7 +67,7 @@ document.fonts.ready.then(() => {
   tl.fromTo(header, { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6 }, 0);
   if (title) tl.add(lines(title), 0.15);
   tl.fromTo(
-    ['.hero-sub', ...document.querySelectorAll('.hero-ctas > *'), '.hero-rating', ...document.querySelectorAll('.hero-review')],
+    ['.hero-sub', ...document.querySelectorAll('.hero-ctas > *'), '.hero-score'],
     { autoAlpha: 0, y: desktop ? 22 : 14 },
     { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08 },
     0.45,
