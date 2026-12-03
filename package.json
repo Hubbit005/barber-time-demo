@@ -14,7 +14,6 @@
     "@fontsource/sacramento": "5.3.0",
     "@tailwindcss/vite": "4.3.5",
     "astro": "5.18.2",
-    "tailwindcss": "4.3.5",
-    "three": "0.187.0"
+    "tailwindcss": "4.3.5"
   }
 }
