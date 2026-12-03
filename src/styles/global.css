@@ -345,36 +345,96 @@
   background: radial-gradient(closest-side, rgb(254 205 0 / 0.05), transparent);
   animation-duration: 38s;
 }
-.orbit {
+/* Paski LED: 1 px, przy krawędziach; co 7–10 s przesuwa się po nich krótki, ciepły błysk (tylko transform) */
+.led-lines {
   position: absolute;
-  height: auto;
-  animation: shape-drift 40s ease-in-out infinite alternate;
+  inset: 0;
+  --led: rgb(255 239 239 / 0.07);
+  --led-spark: rgb(254 205 0 / 0.55);
+  --edge: 6px;
 }
-.orbit circle {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 0.18;
+@media (min-width: 768px) {
+  .led-lines {
+    --led: rgb(255 239 239 / 0.13);
+    --led-spark: rgb(254 205 0 / 0.75);
+    --edge: clamp(12px, 1.6vw, 26px);
+  }
 }
-.orbit-1 {
-  left: -6%;
-  top: 6%;
-  width: min(70vmin, 720px);
-  color: rgb(255 239 239 / 0.07);
+.hero.is-lit .led-lines {
+  --led: rgb(255 239 239 / 0.1);
 }
-.orbit-2 {
-  right: -10%;
-  top: 18%;
-  width: min(90vmin, 900px);
-  color: rgb(255 239 239 / 0.06);
-  animation-duration: 48s;
-  animation-direction: alternate-reverse;
+@media (min-width: 768px) {
+  .hero.is-lit .led-lines {
+    --led: rgb(255 239 239 / 0.18);
+  }
 }
-.orbit-3 {
-  left: 30%;
-  top: 70vh;
-  width: min(60vmin, 600px);
-  color: rgb(254 205 0 / 0.07);
-  animation-duration: 36s;
+.led {
+  position: absolute;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+.led::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  animation: var(--anim) var(--dur, 8s) linear var(--delay, 0s) infinite;
+}
+.led-v {
+  top: 96px;
+  bottom: calc(var(--edge) + 4px);
+  width: 9px;
+  background: linear-gradient(90deg, transparent 4px, var(--led) 4px 5px, transparent 5px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  --anim: led-run-y;
+}
+.led-v::after {
+  background: linear-gradient(180deg, transparent 46%, var(--led-spark) 50%, transparent 54%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+  transform: translateY(-55%);
+}
+.led-left {
+  left: calc(var(--edge) - 4px);
+}
+.led-right {
+  right: calc(var(--edge) - 4px);
+}
+.led-h {
+  left: calc(var(--edge) + 4px);
+  right: calc(var(--edge) + 4px);
+  height: 9px;
+  background: linear-gradient(180deg, transparent 4px, var(--led) 4px 5px, transparent 5px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  --anim: led-run-x;
+}
+.led-h::after {
+  background: linear-gradient(90deg, transparent 47%, var(--led-spark) 50%, transparent 53%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
+  transform: translateX(-55%);
+}
+.led-bottom {
+  bottom: calc(var(--edge) - 4px);
+}
+/* górny pasek tylko na desktopie, między menu a treścią */
+.led-top {
+  display: none;
+  top: 70px;
+}
+@media (min-width: 768px) {
+  .led-top {
+    display: block;
+  }
+}
+@keyframes led-run-x {
+  0% { transform: translateX(-55%); }
+  32%, 100% { transform: translateX(55%); }
+}
+@keyframes led-run-y {
+  0% { transform: translateY(-55%); }
+  32%, 100% { transform: translateY(55%); }
 }
 @keyframes shape-drift {
   0% { transform: translate3d(0, 0, 0) rotate(0deg); }
@@ -782,9 +842,11 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-grad,
   .blob,
-  .orbit,
   .neon-hint {
     animation: none !important;
+  }
+  .led::after {
+    display: none;
   }
   .neon-tilt {
     transform: none !important;
