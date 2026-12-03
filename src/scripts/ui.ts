@@ -3,9 +3,16 @@
 // Nagłówek: tło po zjechaniu z hero
 const header = document.querySelector<HTMLElement>('[data-header]');
 const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastY = window.scrollY;
 const onScroll = () => {
   const y = window.scrollY;
   header?.classList.toggle('is-solid', y > 40);
+  // menu chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę (bez animacji przy ograniczonym ruchu)
+  if (!calm && Math.abs(y - lastY) > 4) {
+    header?.classList.toggle('is-hidden', y > lastY && y > 160 && !header.contains(document.activeElement));
+    lastY = y;
+  }
   sticky?.classList.toggle('is-visible', y > window.innerHeight * 0.55);
 };
 onScroll();

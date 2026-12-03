@@ -10,7 +10,7 @@ const links = [
 ] as const;
 ---
 <a href="#cennik" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-amber focus:px-4 focus:py-3 focus:font-bold focus:text-cherry"><T k="skip" /></a>
-<header data-header class="site-header fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+<header data-header data-intro class="site-header fixed inset-x-0 top-0 z-50">
   <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-[72px] md:px-8">
     <a href="#top" class="font-display text-2xl font-extrabold italic text-powder md:text-[1.7rem]" aria-label="Barber Time">
       Barber <span class="text-amber">Time</span>
@@ -31,6 +31,15 @@ const links = [
 </header>
 
 <style>
+  .site-header {
+    transition:
+      transform 0.45s var(--ease-out-soft),
+      background-color 0.3s;
+  }
+  /* chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę */
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
   .site-header.is-solid {
     background: rgb(22 0 3 / 0.86);
     backdrop-filter: blur(12px);

@@ -26,7 +26,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta property="og:image" content={new URL(og.src, Astro.site).href} />
     <meta property="og:locale" content="pl_PL" />
     <script is:inline>
-      document.documentElement.classList.add('js');
+      var de = document.documentElement;
+      de.classList.add('js');
+      // animacje wejścia tylko bez prefers-reduced-motion; bezpiecznik: treść widoczna po 3 s, nawet gdy skrypt nie ruszy
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        de.classList.add('anim');
+        setTimeout(function () { if (!de.classList.contains('anim-go')) de.classList.remove('anim'); }, 3000);
+      }
       try {
         if (localStorage.getItem('bt-lang') === 'ua') document.documentElement.lang = 'uk';
       } catch (e) {}
@@ -41,4 +47,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <script>
   import './../scripts/i18n-client';
   import './../scripts/ui';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./../scripts/animations');
 </script>

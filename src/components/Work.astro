@@ -24,10 +24,10 @@ const photos = [r1, r2, r3, r4, r5];
     </div>
   </div>
 
-  <ul class="snap-row mt-10 flex gap-3 overflow-x-auto px-5 pb-2 md:mx-auto md:grid md:max-w-7xl md:grid-cols-5 md:gap-4 md:overflow-visible md:px-8" data-reveal>
+  <ul class="snap-row mt-10 flex gap-3 overflow-x-auto px-5 pb-2 md:mx-auto md:grid md:max-w-7xl md:grid-cols-5 md:gap-4 md:overflow-visible md:px-8">
     {photos.map((src, i) => (
       <li class="w-[76vw] shrink-0 sm:w-[44vw] md:w-auto">
-        <figure class="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-cherry/10 shadow-[0_16px_36px_-20px_rgb(67_1_7/0.45)]">
+        <figure data-work class="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-cherry/10 shadow-[0_16px_36px_-20px_rgb(67_1_7/0.45)]">
           <Picture
             src={src}
             formats={['avif', 'webp']}
@@ -37,7 +37,8 @@ const photos = [r1, r2, r3, r4, r5];
             data-i18n-attr={`alt:work.alt${i + 1}`}
             loading="lazy"
             decoding="async"
-            class="size-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"
+            pictureAttributes={{ class: 'work-pic' }}
+            class="size-full object-cover object-[50%_35%]"
           />
         </figure>
       </li>

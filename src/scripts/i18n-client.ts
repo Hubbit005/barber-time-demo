@@ -9,6 +9,8 @@ const dict: Dict = JSON.parse(document.getElementById('i18n-dict')!.textContent 
 const KEY = 'bt-lang';
 
 function apply(lang: Lang) {
+  // animacje cofają podział tekstu na linie, zanim teksty zostaną podmienione
+  document.dispatchEvent(new Event('bt:lang'));
   const d = dict[lang];
   document.documentElement.lang = lang === 'ua' ? 'uk' : 'pl';
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {

@@ -173,6 +173,8 @@
     width: 2rem;
     height: 1px;
     background: currentColor;
+    transform: scaleX(var(--line, 1));
+    transform-origin: left;
   }
   /* tytuły sekcji: Playfair Display, kursywa */
   .h2 {
@@ -780,6 +782,38 @@
   }
 }
 
+
+/* ---------- Animacje (GSAP): stany początkowe tylko przy .anim, bezpiecznik w Base.astro ---------- */
+.anim:not(.intro-done) [data-intro] {
+  opacity: 0;
+}
+.anim:not(.intro-done) .hero-title {
+  visibility: hidden;
+}
+/* kontenery z nagłówkiem: linie nagłówka animuje GSAP, kontener nie wjeżdża drugi raz */
+.anim-go [data-reveal]:has(.h2) {
+  opacity: 1;
+  transform: none;
+}
+/* maska linii: zapas na kursywne ogonki liter */
+.split-line-mask,
+.line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+/* galeria: obraz wyższy niż ramka (miejsce na paralaksę na desktopie) */
+.work-pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 768px) {
+  .work-pic {
+    position: absolute;
+    inset: -8% 0;
+    height: auto;
+  }
+}
 
 /* Galeria realizacji: na telefonie poziomy pasek ze scroll-snap. */
 .snap-row {

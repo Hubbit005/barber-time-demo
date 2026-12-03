@@ -18,6 +18,7 @@ Adres po wdrożeniu: https://hubbit005.github.io/barber-time-demo/
 - Fonty: Playfair Display (nagłówki, ceny), Manrope (tekst), Sacramento (neon); wszystkie z polskimi znakami, Playfair i Manrope z cyrylicą.
 - Model 3D fotela (Higgsfield, Meshy) zostaje w `public/models/` do ewentualnego użycia w sekcji „Barberka”.
 - PL / UA: słownik w `src/data/i18n.ts`, bez bibliotek i18n.
+- Animacje: Lenis (płynny scroll) + GSAP ScrollTrigger i SplitText (`src/scripts/animations.ts`), ładowane tylko bez `prefers-reduced-motion`.
 - Dane firmy i cennik: `src/data/business.ts`.
 
 ## Uruchomienie

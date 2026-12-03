@@ -29,7 +29,7 @@ const reviews = [
   </div>
 
   <div class="hero-inner">
-    <div class="neon-col">
+    <div class="neon-col" data-intro>
       <button type="button" class="neon-sign" data-neon aria-pressed="false" data-i18n-attr="aria-label:neon.label" aria-label="Neon Barber Time: włącz lub wyłącz">
         <span class="neon-tilt" data-neon-tilt aria-hidden="true">
           <NeonSign mode="base" />
@@ -48,21 +48,21 @@ const reviews = [
 
     <div class="hero-copy">
       <h1 id="hero-title" class="hero-title"><T k="hero.title" /></h1>
-      <T as="p" k="hero.sub" class="hero-sub" />
+      <T as="p" k="hero.sub" class="hero-sub" data-intro />
       <div class="hero-ctas">
-        <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-primary btn-xl">
+        <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-primary btn-xl" data-intro>
           <Icon name="calendar" /><T k="cta.book" /><Icon name="arrow" class="btn-arrow size-5" />
         </a>
-        <a href={PHONE_HREF} class="btn btn-ghost">
+        <a href={PHONE_HREF} class="btn btn-ghost" data-intro>
           <Icon name="phone" /><T k="cta.call" />
         </a>
       </div>
-      <a href={BOOKSY} target="_blank" rel="noopener" class="hero-rating">
+      <a href={BOOKSY} target="_blank" rel="noopener" class="hero-rating" data-intro>
         <T k="hero.rating" />
       </a>
       <ul class="hero-reviews">
         {reviews.map((r, i) => (
-          <li class="hero-review" style={`--i:${i}`}>
+          <li class="hero-review" style={`--i:${i}`} data-intro>
             <figure class="card p-5">
               <div class="flex gap-0.5 text-amber" role="img" aria-label="5/5">
                 {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="icon-on size-4" />)}

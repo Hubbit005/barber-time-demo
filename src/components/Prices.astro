@@ -18,7 +18,7 @@ import type { Key } from '../data/i18n';
       {SERVICES.map((s, i) => {
         const known = s.price !== null;
         return (
-          <li data-reveal style={`--d:${(i % 3) * 70}ms`}>
+          <li data-price-row>
             <article class:list={[
               'card card-neon flex h-full flex-col p-6 md:p-7',
               'promo' in s && s.promo && 'card-lit',
