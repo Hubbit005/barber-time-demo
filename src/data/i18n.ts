@@ -19,8 +19,8 @@ export const dict = {
     'cta.bookShort': 'Zarezerwuj',
     'cta.call': 'Zadzwoń',
 
-    'hero.title': 'Barbershop przy Chrobrego 29 w Gorzowie',
-    'hero.sub': 'Skin fade, broda i klasyczne strzyżenie',
+    'hero.title': 'Czas na świeży fade.',
+    'hero.sub': 'Skin fade, broda i klasyczne strzyżenie. 285&nbsp;klientów dało nam pięć gwiazdek.',
     'hero.rating': '<strong>4,9</strong> <span class="text-amber" aria-hidden="true">★</span> · 296 opinii w Booksy',
     'neon.hintClick': 'kliknij w neon',
     'neon.hintTap': 'dotknij neonu',
@@ -126,8 +126,8 @@ export const dict = {
     'cta.bookShort': 'Записатися',
     'cta.call': 'Зателефонувати',
 
-    'hero.title': 'Барбершоп на Хробрего, 29 у Гожуві',
-    'hero.sub': 'Skin fade, борода і класична стрижка',
+    'hero.title': 'Час на свіжий фейд.',
+    'hero.sub': 'Скін фейд, борода і класична стрижка. 285&nbsp;клієнтів поставили нам п’ять зірок.',
     'hero.rating': '<strong>4,9</strong> <span class="text-amber" aria-hidden="true">★</span> · 296 відгуків у Booksy',
     'neon.hintClick': 'натисніть на неон',
     'neon.hintTap': 'торкніться неону',
