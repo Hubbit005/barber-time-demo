@@ -6,19 +6,19 @@ import { BOOKSY } from '../data/business';
 import { t } from '../data/i18n';
 import bon from '../assets/generated/bon.jpg';
 ---
-<section id="bon" class="relative overflow-hidden bg-ink py-20 md:py-28" aria-labelledby="gift-title">
-  <div class="pointer-events-none absolute -right-40 top-10 size-[520px] rounded-full bg-neon/10 blur-3xl"></div>
+<section id="bon" class="theme-light relative overflow-hidden py-20 md:py-28" aria-labelledby="gift-title">
+  <div class="pointer-events-none absolute -right-40 top-10 size-[520px] rounded-full bg-cherry/[0.06] blur-3xl"></div>
   <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-16 md:px-8">
     <div class="order-2 md:order-1" data-reveal>
       <T as="p" k="gift.kicker" class="kicker" />
       <T as="h2" k="gift.title" id="gift-title" class="h2 mt-3" />
-      <T as="p" k="gift.text" class="mt-5 max-w-md text-lg leading-relaxed text-bone" />
+      <T as="p" k="gift.text" class="mt-5 max-w-md text-lg leading-relaxed text-fg" />
       <a href={BOOKSY} target="_blank" rel="noopener" class="btn btn-primary mt-8 w-full text-base sm:w-auto">
         <Icon name="gift" /><T k="gift.cta" />
       </a>
     </div>
     <div class="order-1 md:order-2" data-reveal style="--d:120ms">
-      <div class="card card-lit overflow-hidden p-2">
+      <div class="overflow-hidden rounded-2xl bg-abyss p-3 shadow-[0_24px_48px_-22px_rgb(67_1_7/0.6)] ring-1 ring-amber/40 md:p-4">
       <Picture
         src={bon}
         formats={['avif', 'webp']}

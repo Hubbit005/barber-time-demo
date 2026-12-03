@@ -1,5 +1,5 @@
 /**
- * Obracający się słupek barberski 3D: szklany walec, w środku pasy biało-czerwono-srebrne
+ * Obracający się słupek barberski 3D: szklany walec, w środku pasy wiśniowe i białe
  * przesuwające się w górę, chromowane zakończenia. Mały canvas, render tylko gdy widoczny.
  */
 import {
@@ -28,9 +28,9 @@ function stripeTexture(): CanvasTexture {
   c.width = 256;
   c.height = 256;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#f3f4f6';
+  g.fillStyle = '#ffefef';
   g.fillRect(0, 0, 256, 256);
-  // ukośne pasy: czerwony, biały, srebrny (zapętlają się bez szwu)
+  // ukośne pasy: wiśniowy na białym (zapętlają się bez szwu)
   const band = (color: string, offset: number, w: number) => {
     g.fillStyle = color;
     for (let k = -2; k <= 2; k++) {
@@ -44,8 +44,8 @@ function stripeTexture(): CanvasTexture {
       g.fill();
     }
   };
-  band('#e0362c', 0, 64);
-  band('#9aa1ab', 128, 26);
+  band('#430107', 0, 64);
+  band('#430107', 128, 26);
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.wrapS = t.wrapT = RepeatWrapping;
@@ -61,16 +61,16 @@ function studioEnv(): CanvasTexture {
   const g = c.getContext('2d')!;
   const sky = g.createLinearGradient(0, 0, 0, 128);
   sky.addColorStop(0, '#d9dde3');
-  sky.addColorStop(0.45, '#4a4d54');
-  sky.addColorStop(0.55, '#1a1b1e');
-  sky.addColorStop(1, '#0b0b0c');
+  sky.addColorStop(0.45, '#4a3438');
+  sky.addColorStop(0.55, '#2a1013');
+  sky.addColorStop(1, '#160003');
   g.fillStyle = sky;
   g.fillRect(0, 0, 256, 128);
   // softboxy: jasne pionowe pasy dają chromowi wyraźne odbicia
   g.fillStyle = '#ffffff';
   g.fillRect(40, 18, 18, 70);
   g.fillRect(170, 24, 12, 60);
-  g.fillStyle = 'rgba(234,228,108,0.8)';
+  g.fillStyle = 'rgba(254,205,0,0.8)';
   g.fillRect(110, 30, 10, 40);
   const t = new CanvasTexture(c);
   t.mapping = EquirectangularReflectionMapping;

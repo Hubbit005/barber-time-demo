@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import { INSTAGRAM } from '../data/business';
 import tools from '../assets/generated/narzedzia.jpg';
 ---
-<section id="barberka" class="relative isolate overflow-hidden py-24 md:py-36" aria-labelledby="barber-title">
+<section id="barberka" class="theme-dark relative isolate overflow-hidden py-24 md:py-36" aria-labelledby="barber-title">
   <Picture
     src={tools}
     formats={['avif', 'webp']}
@@ -14,22 +14,22 @@ import tools from '../assets/generated/narzedzia.jpg';
     alt=""
     loading="lazy"
     decoding="async"
-    class="absolute inset-0 -z-10 size-full object-cover object-center opacity-60 grayscale"
+    class="absolute inset-0 -z-10 size-full object-cover object-center opacity-55 mix-blend-luminosity"
   />
-  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink"></div>
-  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-cherry via-cherry/60 to-cherry"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-cherry/90 via-cherry/40 to-transparent"></div>
 
   <div class="mx-auto max-w-7xl px-5 md:px-8">
-    <div class="card card-neon max-w-xl bg-ink/75 p-6 backdrop-blur-md md:p-10" data-reveal>
+    <div class="card card-neon max-w-xl !bg-card-dark/85 p-6 backdrop-blur-md md:p-10" data-reveal>
       <T as="p" k="barber.kicker" class="kicker" />
       <div class="mt-5 flex items-center gap-4">
-        <div class="grid size-16 shrink-0 place-items-center rounded-full border border-neon-2 bg-ink font-script text-5xl text-neon-2 shadow-[0_0_16px_-2px_rgb(216_210_90/0.6),inset_0_0_10px_-4px_rgb(216_210_90/0.6)] [text-shadow:0_0_8px_rgb(216_210_90/0.8)]" aria-hidden="true">W</div>
+        <div class="grid size-16 shrink-0 place-items-center rounded-full border border-amber bg-abyss font-script text-5xl text-amber shadow-[0_0_16px_-2px_rgb(254_205_0/0.55),inset_0_0_10px_-4px_rgb(254_205_0/0.55)] [text-shadow:0_0_8px_rgb(254_205_0/0.75)]" aria-hidden="true">W</div>
         <div>
-          <h2 id="barber-title" class="font-display text-4xl font-semibold uppercase leading-none tracking-wide md:text-5xl">Wiktoria</h2>
-          <T as="p" k="barber.role" class="mt-1 text-silver" />
+          <h2 id="barber-title" class="font-display text-4xl font-extrabold italic leading-none md:text-5xl">Wiktoria</h2>
+          <T as="p" k="barber.role" class="mt-1 text-fg-muted" />
         </div>
       </div>
-      <T as="p" k="barber.bio" class="mt-6 text-lg leading-relaxed text-bone" />
+      <T as="p" k="barber.bio" class="mt-6 text-lg leading-relaxed text-fg" />
       <T as="p" k="barber.sample" class="sample-tag mt-4" />
       <div class="mt-7">
         <a href={INSTAGRAM} target="_blank" rel="noopener" class="btn btn-ghost">

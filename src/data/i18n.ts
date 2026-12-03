@@ -19,7 +19,7 @@ export const dict = {
     'cta.bookShort': 'Zarezerwuj',
     'cta.call': 'Zadzwoń',
 
-    'hero.lead': 'Barbershop przy Chrobrego 29. Fade, broda, klasyka.',
+    'hero.lead': 'Barbershop przy Chrobrego 29 w Gorzowie. Skin fade, broda i klasyczne strzyżenie.',
     'hero.rating': '<strong>4,9</strong> · 296 opinii w Booksy',
     'hero.scroll': 'Przewiń do cennika',
     'neon.hint': 'Dotknij, żeby zapalić',
@@ -51,19 +51,19 @@ export const dict = {
     'svc.long.name': 'Włosy długie',
     'svc.long.desc': 'Strzyżenie dłuższych włosów',
     'svc.kids.name': 'Strzyżenie dziecka',
-    'svc.kids.desc': 'Dla najmłodszych klientów',
+    'svc.kids.desc': 'Dla dzieci',
     'svc.beardcolor.name': 'Farbowanie brody',
     'svc.beardcolor.desc': 'Wyrównanie koloru brody',
 
     'barber.kicker': 'Barberka',
     'barber.role': 'Właścicielka i barberka',
     'barber.bio':
-      'Prowadzę Barber Time przy Chrobrego 29. Najczęściej robię skin fade, klasyczne cięcia maszynką i konturowanie brody. Przed strzyżeniem pytam, jak nosisz włosy na co dzień, żeby fryzura trzymała się także po tygodniu. Rozmawiam po polsku i po ukraińsku.',
+      'Prowadzę Barber Time przy Chrobrego 29. Strzygę skin fade, klasyczne cięcia maszynką i robię brodę.',
     'barber.sample': 'tekst przykładowy',
     'barber.ig': 'Prace na Instagramie',
 
     'work.kicker': 'Realizacje',
-    'work.title': 'Prosto z fotela',
+    'work.title': 'Moje prace',
     'work.note': 'Wybrane prace z profilu w Booksy. Więcej na Instagramie.',
     'work.swipe': 'Przesuń w bok',
     'work.alt1': 'Skin fade z krótką brodą, widok z boku',
@@ -82,7 +82,7 @@ export const dict = {
     'reviews.cta': 'Czytaj wszystkie opinie',
 
     'gift.kicker': 'Bon na święta',
-    'gift.title': 'Prezent, który się przyda',
+    'gift.title': 'Bon podarunkowy na święta',
     'gift.text':
       'Karta podarunkowa na usługi Barber Time. Kupisz ją w Booksy w kilka minut i wręczysz od razu.',
     'gift.cta': 'Kup kartę podarunkową w Booksy',
@@ -99,18 +99,14 @@ export const dict = {
     'visit.sun': 'Niedziela',
     'visit.closed': 'nieczynne',
     'visit.sample': '* dane przykładowe',
-    'visit.openNow': 'Otwarte teraz',
-    'visit.closedNow': 'Teraz zamknięte',
     'visit.parking': 'Parking',
     'visit.kids': 'Przyjazne dla dzieci',
     'visit.clean': 'Dezynfekcja stanowiska po każdej wizycie',
     'visit.mapShow': 'Pokaż mapę',
-    'visit.mapNote': 'Mapa Google załaduje się dopiero po kliknięciu.',
+    'visit.mapNote': 'Kliknij, żeby wczytać mapę Google.',
     'visit.route': 'Wyznacz trasę',
     'visit.mapTitle': 'Mapa: Barber Time, ul. Bolesława Chrobrego 29, Gorzów Wielkopolski',
 
-    'footer.model': 'Szyld neonowy i słupek 3D: wykonane w kodzie (SVG, Three.js) na podstawie logo Barber Time z Booksy.',
-    'footer.graphics': 'Grafiki bonu i narzędzi: wygenerowane w Higgsfield. Zdjęcia realizacji: profil Barber Time w Booksy.',
     'footer.demo': 'Projekt demonstracyjny: Hubert Skonieczny',
   },
 
@@ -129,7 +125,7 @@ export const dict = {
     'cta.bookShort': 'Записатися',
     'cta.call': 'Зателефонувати',
 
-    'hero.lead': 'Барбершоп на Хробрего, 29. Фейд, борода, класика.',
+    'hero.lead': 'Барбершоп на Хробрего, 29 у Гожуві. Skin fade, борода і класична стрижка.',
     'hero.rating': '<strong>4,9</strong> · 296 відгуків у Booksy',
     'hero.scroll': 'Перейти до цін',
     'neon.hint': 'Торкніться, щоб увімкнути',
@@ -161,19 +157,19 @@ export const dict = {
     'svc.long.name': 'Довге волосся',
     'svc.long.desc': 'Стрижка довшого волосся',
     'svc.kids.name': 'Дитяча стрижка',
-    'svc.kids.desc': 'Для наймолодших клієнтів',
+    'svc.kids.desc': 'Для дітей',
     'svc.beardcolor.name': 'Фарбування бороди',
     'svc.beardcolor.desc': 'Вирівнювання кольору бороди',
 
     'barber.kicker': 'Барберка',
     'barber.role': 'Власниця та барберка',
     'barber.bio':
-      'Я веду Barber Time на Хробрего, 29. Найчастіше роблю skin fade, класичні стрижки машинкою та оформлення бороди. Перед стрижкою питаю, як ви носите волосся щодня, щоб зачіска трималася й через тиждень. Розмовляю польською та українською.',
+      'Я веду Barber Time на Хробрего, 29. Стрижу skin fade, класичні стрижки машинкою і роблю бороду.',
     'barber.sample': 'текст для прикладу',
     'barber.ig': 'Роботи в Instagram',
 
     'work.kicker': 'Роботи',
-    'work.title': 'Просто з крісла',
+    'work.title': 'Мої роботи',
     'work.note': 'Вибрані роботи з профілю в Booksy. Більше в Instagram.',
     'work.swipe': 'Гортайте вбік',
     'work.alt1': 'Skin fade з короткою бородою, вигляд збоку',
@@ -192,7 +188,7 @@ export const dict = {
     'reviews.cta': 'Читати всі відгуки',
 
     'gift.kicker': 'Сертифікат на свята',
-    'gift.title': 'Подарунок, який знадобиться',
+    'gift.title': 'Подарунковий сертифікат на свята',
     'gift.text':
       'Подарункова карта на послуги Barber Time. Купити її можна в Booksy за кілька хвилин і одразу подарувати.',
     'gift.cta': 'Купити подарункову карту в Booksy',
@@ -209,18 +205,14 @@ export const dict = {
     'visit.sun': 'Неділя',
     'visit.closed': 'вихідний',
     'visit.sample': '* дані для прикладу',
-    'visit.openNow': 'Зараз відчинено',
-    'visit.closedNow': 'Зараз зачинено',
     'visit.parking': 'Парковка',
     'visit.kids': 'Підходить для дітей',
     'visit.clean': 'Дезінфекція робочого місця після кожного візиту',
     'visit.mapShow': 'Показати карту',
-    'visit.mapNote': 'Карта Google завантажиться лише після натискання.',
+    'visit.mapNote': 'Натисніть, щоб завантажити карту Google.',
     'visit.route': 'Прокласти маршрут',
     'visit.mapTitle': 'Карта: Barber Time, вул. Болеслава Хробрего, 29, Гожув-Великопольський',
 
-    'footer.model': 'Неонова вивіска і 3D-стовпчик: створені в коді (SVG, Three.js) на основі логотипа Barber Time з Booksy.',
-    'footer.graphics': 'Графіка сертифіката й інструментів: згенерована в Higgsfield. Фото робіт: профіль Barber Time у Booksy.',
     'footer.demo': 'Демонстраційний проєкт: Hubert Skonieczny',
   },
 } as const;

@@ -13,8 +13,11 @@ Adres po wdrożeniu: https://hubbit005.github.io/barber-time-demo/
   Neon startuje zgaszony, zapala się po kliknięciu lub dotyku (z cichym brzęczeniem z Web Audio) albo sam po 3 s.
 - Słupek barberski 3D (Three.js, `src/scripts/pole3d.ts`) ładowany leniwie; na renderze programowym (bez GPU)
   i przy `prefers-reduced-motion` pokazuje jedną nieruchomą klatkę. `?3d` w adresie wymusza animację.
-- Paleta z logo (60/30/10): czerń i grafit, neonowa żółć #D8D25A (zmierzona z logo), srebro #B9BDC3,
-  czerwień słupka #E0362C punktowo (tło pod tekstem #C62D24 dla kontrastu AA).
+- Paleta: Midnight Cherry #430107 (ciemne sekcje), wiśniowa czerń #160003 (hero, stopka), Powder White #FFEFEF
+  (jasne sekcje), Amber Yellow #FECD00 (neon, główne przyciski, ceny na ciemnym tle, stany aktywne).
+  Sekcje naprzemiennie ciemne i jasne; kolory tekstu wg sekcji (`theme-dark`, `theme-light`, `theme-abyss` w `global.css`).
+- Fonty: Playfair Display (nagłówki, ceny), Manrope (tekst), Sacramento (neon); wszystkie z polskimi znakami, Playfair i Manrope z cyrylicą.
+- Słupek 3D ładowany tylko od 768 px szerokości; na telefonie ukryty.
 - Model 3D fotela (Higgsfield, Meshy) zostaje w `public/models/` do ewentualnego użycia w sekcji „Barberka”.
 - PL / UA: słownik w `src/data/i18n.ts`, bez bibliotek i18n.
 - Dane firmy i cennik: `src/data/business.ts`.

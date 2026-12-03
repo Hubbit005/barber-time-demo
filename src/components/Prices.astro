@@ -4,14 +4,14 @@ import Icon from './Icon.astro';
 import { BOOKSY, SERVICES } from '../data/business';
 import type { Key } from '../data/i18n';
 ---
-<section id="cennik" class="relative z-10 -mt-px bg-ink py-20 md:py-28" aria-labelledby="prices-title">
+<section id="cennik" class="theme-light relative z-10 -mt-px py-20 md:py-28" aria-labelledby="prices-title">
   <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
       <div>
         <T as="p" k="prices.kicker" class="kicker" />
         <T as="h2" k="prices.title" id="prices-title" class="h2 mt-3" />
       </div>
-      <T as="p" k="prices.note" class="max-w-xs text-mute" />
+      <T as="p" k="prices.note" class="max-w-xs text-fg-muted" />
     </div>
 
     <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
@@ -24,24 +24,24 @@ import type { Key } from '../data/i18n';
               'promo' in s && s.promo && 'card-lit',
             ]}>
               {'promo' in s && s.promo && (
-                <T k="prices.promo" class="absolute -top-3 left-6 rounded-full bg-red-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_12px_-2px_var(--color-red)]" />
+                <T k="prices.promo" class="absolute -top-3 left-6 rounded-full bg-amber px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-cherry shadow-[0_6px_14px_-6px_rgb(67_1_7/0.5)]" />
               )}
-              <h3 class="font-display text-2xl font-medium uppercase leading-tight tracking-wide text-bone">
+              <h3 class="font-display text-2xl font-bold leading-tight text-fg">
                 <T k={`svc.${s.key}.name` as Key} />
               </h3>
-              <T as="p" k={`svc.${s.key}.desc` as Key} class="mt-1 text-sm text-silver" />
+              <T as="p" k={`svc.${s.key}.desc` as Key} class="mt-1 text-sm text-fg-muted" />
               <div class="mt-auto flex items-end justify-between gap-3 pt-6">
                 {known ? (
-                  <p class="font-display text-6xl font-semibold leading-none text-neon">
-                    {s.price}<span class="ml-1 text-2xl font-normal text-neon"><T k="currency" /></span>
+                  <p class="price text-6xl text-fg">
+                    {s.price}<span class="ml-1 text-2xl font-bold"><T k="currency" /></span>
                   </p>
                 ) : (
-                  <a href={BOOKSY} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 font-semibold text-neon-2 underline decoration-neon/40 underline-offset-4 hover:decoration-neon">
+                  <a href={BOOKSY} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 font-bold text-fg underline decoration-fg/40 underline-offset-4 hover:decoration-fg">
                     <T k="prices.checkBooksy" /><Icon name="arrow" class="size-4" />
                   </a>
                 )}
                 {s.time && (
-                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap pb-1 text-sm text-silver">
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap pb-1 text-sm text-fg-muted">
                     <Icon name="clock" class="size-4" /><T k={`svc.${s.key}.time` as Key} />
                   </span>
                 )}
