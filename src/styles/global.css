@@ -787,58 +787,60 @@
     transform: none;
   }
 }
-.hero-rating {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 0.75rem;
-  font-size: 0.95rem;
-  color: var(--color-blush);
-}
-.hero-rating:hover {
-  color: var(--color-powder);
-}
-.hero-rating strong {
-  color: var(--color-powder);
-}
-/* opinie: telefon poziomy pasek ze scroll-snap, desktop karty kaskadowo */
-.hero-reviews {
-  margin: 0.5rem -1.25rem 0;
-  padding: 0.25rem 1.25rem 0.5rem;
+/* karta oceny: duże 4,9, gwiazdki, liczba opinii; cała karta to link do Booksy */
+.hero-score {
   display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1.25rem;
-  scrollbar-width: none;
-}
-.hero-reviews::-webkit-scrollbar {
-  display: none;
-}
-.hero-review {
-  flex: 0 0 78%;
-  scroll-snap-align: start;
-}
-.hero-review .card {
-  height: 100%;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
   background: rgb(42 0 5 / 0.72);
   backdrop-filter: blur(8px);
 }
+@media (min-width: 480px) {
+  .hero-score {
+    max-width: 24rem;
+  }
+}
 @media (min-width: 768px) {
-  .hero-reviews {
-    margin: 1rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-    overflow: visible;
+  .hero-score {
+    margin-top: 1.75rem;
+    padding: 1.15rem 1.5rem;
   }
-  .hero-review {
-    max-width: 22rem;
-    margin-left: calc(var(--i) * 3rem);
-  }
-  .hero-review + .hero-review {
-    margin-top: -0.25rem;
-  }
+}
+.hero-score:hover,
+.hero-score:focus-visible {
+  border-color: var(--color-amber);
+  box-shadow: var(--card-hover-shadow);
+}
+.hero-score__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: lining-nums;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--color-amber);
+}
+.hero-score__body {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1;
+}
+.hero-score__count {
+  font-weight: 700;
+  color: var(--color-powder);
+}
+.hero-score__five {
+  font-size: 0.875rem;
+  color: var(--color-blush);
+}
+.hero-score__arrow {
+  color: var(--color-blush);
+  transition: transform 0.3s var(--ease-out-soft), color 0.2s;
+}
+.hero-score:hover .hero-score__arrow {
+  transform: translateX(4px);
+  color: var(--color-amber);
 }
 
 @media (prefers-reduced-motion: reduce) {
