@@ -279,8 +279,13 @@
   pointer-events: none;
 }
 .hero-grad {
+  /* rozmiar i pozycja w jednostkach okna (nie zależą od wysokości hero: brak przesunięć układu) */
   position: absolute;
-  inset: -35%;
+  left: 50%;
+  top: -40vmax;
+  width: 200vmax;
+  height: 200vmax;
+  margin-left: -100vmax;
   background:
     radial-gradient(38% 42% at 28% 30%, rgb(92 4 16 / 0.95), transparent 72%),
     radial-gradient(34% 38% at 74% 66%, rgb(120 78 10 / 0.5), transparent 72%),
@@ -325,7 +330,7 @@
 }
 .blob-2 {
   right: -6%;
-  bottom: -10%;
+  top: 55vh;
   width: 40vmax;
   height: 40vmax;
   background: radial-gradient(closest-side, rgb(255 239 239 / 0.05), transparent);
@@ -366,7 +371,7 @@
 }
 .orbit-3 {
   left: 30%;
-  bottom: -28%;
+  top: 70vh;
   width: min(60vmin, 600px);
   color: rgb(254 205 0 / 0.07);
   animation-duration: 36s;

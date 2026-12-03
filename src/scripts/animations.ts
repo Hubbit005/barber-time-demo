@@ -65,7 +65,6 @@ document.fonts.ready.then(() => {
     },
   });
   tl.fromTo(header, { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6 }, 0);
-  tl.fromTo('.neon-col', { autoAlpha: 0, scale: 0.97 }, { autoAlpha: 1, scale: 1, duration: 0.9 }, 0.05);
   if (title) tl.add(lines(title), 0.15);
   tl.fromTo(
     ['.hero-sub', ...document.querySelectorAll('.hero-ctas > *'), '.hero-rating', ...document.querySelectorAll('.hero-review')],
