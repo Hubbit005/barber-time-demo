@@ -1,13 +1,14 @@
 ---
-import '@fontsource-variable/oswald/wght.css';
-import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/sacramento/latin-400.css';
 import '../styles/global.css';
 import { dict, t } from '../data/i18n';
 import { getImage } from 'astro:assets';
 import logo from '../assets/booksy/logo.jpg';
 
-const og = await getImage({ src: logo, width: 1200, height: 630, fit: 'contain', background: '#000000', format: 'jpeg', quality: 80 });
+const og = await getImage({ src: logo, width: 1200, height: 630, fit: 'contain', background: '#160003', format: 'jpeg', quality: 80 });
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
@@ -18,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="robots" content="noindex, nofollow" />
     <title data-i18n="meta.title">{t('meta.title')}</title>
     <meta name="description" content={t('meta.desc')} data-i18n-attr="content:meta.desc" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#160003" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <meta property="og:title" content={t('meta.title')} />
     <meta property="og:description" content={t('meta.desc')} />
@@ -32,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </script>
     <script type="application/json" id="i18n-dict" set:html={JSON.stringify(dict)} />
   </head>
-  <body class="bg-ink text-bone">
+  <body class="bg-abyss text-powder">
     <slot />
   </body>
 </html>

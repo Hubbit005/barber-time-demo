@@ -6,7 +6,7 @@
  * variant="reflection" renderuje uproszczoną kopię do odbicia na podłodze (bez filtrów).
  */
 interface Props {
-  /** base: zgaszone szare rurki (wszystkie elementy); lit: świecąca warstwa jednego elementu; reflection: odbicie */
+  /** base: zgaszone rurki (wszystkie elementy); lit: świecąca warstwa jednego elementu; reflection: odbicie */
   mode: 'base' | 'lit' | 'reflection';
   /** dla mode="lit": który element */
   only?: string;
@@ -40,9 +40,9 @@ const time = [...'Time'];
         <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="a1" />
         <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="a2" />
         <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="a3" />
-        <feFlood flood-color="#eae46c" result="c1" />
-        <feFlood flood-color="#d8d25a" flood-opacity="0.85" result="c2" />
-        <feFlood flood-color="#d8d25a" flood-opacity="0.5" result="c3" />
+        <feFlood flood-color="#ffdb4d" result="c1" />
+        <feFlood flood-color="#fecd00" flood-opacity="0.85" result="c2" />
+        <feFlood flood-color="#fecd00" flood-opacity="0.5" result="c3" />
         <feComposite in="c1" in2="a1" operator="in" result="g1" />
         <feComposite in="c2" in2="a2" operator="in" result="g2" />
         <feComposite in="c3" in2="a3" operator="in" result="g3" />
