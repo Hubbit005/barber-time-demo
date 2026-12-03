@@ -397,21 +397,22 @@
     grid-template-columns: 55fr 45fr;
     align-items: center;
     gap: 2.5rem;
-    padding: 96px 2rem 3rem;
+    padding: 80px 2rem 1.5rem;
   }
 }
 
-/* kolumna neonu: na telefonie wyśrodkowana, miejsce na odbicie pod spodem */
+/* kolumna neonu: telefon ok. 90% szerokości; desktop szyld ok. 64% + odbicie ok. 14% wysokości hero */
 .neon-col {
   position: relative;
   justify-self: center;
-  width: min(76vw, 360px, 42svh);
-  padding-bottom: 22%;
+  width: min(90vw, 440px);
+  /* stosunek odbicia do szyldu (szyld: wysokość = 1,153 x szerokość) */
+  --floor: 0.16;
 }
 @media (min-width: 768px) {
   .neon-col {
-    width: min(100%, 560px, 60svh);
-    padding-bottom: 24%;
+    width: min(100%, 55.5svh, 640px);
+    --floor: 0.26;
   }
 }
 /* ciepła poświata od dołu w stanie zgaszonym: sugeruje, że neon można zapalić */
@@ -561,19 +562,24 @@
   45%, 100% { fill-opacity: 1; stroke-opacity: 1; }
 }
 
-/* odbicie na „podłodze”: odwrócona, rozmyta kopia pod szyldem */
+/* odbicie na „podłodze”: odwrócona, spłaszczona kopia tuż pod szyldem */
+.neon-floor {
+  position: relative;
+  aspect-ratio: 1 / var(--floor);
+}
 .neon-reflection {
   position: absolute;
-  left: 10%;
-  right: 10%;
+  left: 0;
+  right: 0;
   top: 0;
-  margin-top: 125%;
-  transform: scaleY(-0.4);
+  /* y' = -k*y + k*H: dół szyldu przylega do górnej krawędzi podłogi */
+  --k: calc(var(--floor) / 1.153);
+  transform: translateY(calc(var(--k) * 100%)) scaleY(calc(var(--k) * -1));
   transform-origin: top;
   opacity: 0;
-  filter: blur(3px);
-  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.3) 35%, transparent 70%);
-  mask-image: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.3) 35%, transparent 70%);
+  filter: blur(2px);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.35) 40%, transparent 80%);
+  mask-image: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0.35) 40%, transparent 80%);
   pointer-events: none;
   transition: opacity 1s ease;
 }
@@ -581,14 +587,16 @@
   opacity: 0.55;
 }
 
-/* podpowiedź pod neonem: mała, ok. 40% krycia, wolno pulsuje, znika po pierwszym kliknięciu */
+/* podpowiedź: nad odbiciem, ok. 40% krycia, wolno pulsuje, znika po pierwszym kliknięciu */
 .neon-hint {
   position: absolute;
+  z-index: 3;
   left: 0;
   right: 0;
-  bottom: 2%;
+  top: 0.4rem;
+  margin: 0;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: lowercase;
   color: var(--color-powder);
@@ -613,8 +621,8 @@
   opacity: 0;
 }
 @keyframes hint-pulse {
-  0%, 100% { opacity: 0.22; }
-  50% { opacity: 0.45; }
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
 }
 
 /* kolumna z tekstem, CTA i opiniami */

@@ -38,12 +38,15 @@ const reviews = [
           ))}
         </span>
       </button>
-      <div class="neon-reflection" aria-hidden="true">
-        <NeonSign mode="reflection" />
+      {/* „podłoga”: krótkie odbicie tuż pod szyldem; podpowiedź leży nad nim i nic jej nie zasłania */}
+      <div class="neon-floor">
+        <div class="neon-reflection" aria-hidden="true">
+          <NeonSign mode="reflection" />
+        </div>
+        <p class="neon-hint" data-neon-hint aria-hidden="true">
+          <T k="neon.hintClick" class="hint-pointer" /><T k="neon.hintTap" class="hint-touch" />
+        </p>
       </div>
-      <p class="neon-hint" data-neon-hint aria-hidden="true">
-        <T k="neon.hintClick" class="hint-pointer" /><T k="neon.hintTap" class="hint-touch" />
-      </p>
     </div>
 
     <div class="hero-copy">
