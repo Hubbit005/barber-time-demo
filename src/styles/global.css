@@ -665,6 +665,51 @@
     font-size: 1.1rem;
   }
 }
+/* główne CTA: połysk przesuwa się co kilka sekund; na hover przycisk się podnosi, strzałka wjeżdża w prawo */
+.btn-xl {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-xl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.6) 48%, rgb(255 255 255 / 0.15) 56%, transparent 66%);
+  transform: translateX(-130%);
+  animation: btn-shine 5s ease-in-out 1.6s infinite;
+  pointer-events: none;
+}
+@keyframes btn-shine {
+  0% { transform: translateX(-130%); }
+  24%, 100% { transform: translateX(130%); }
+}
+.btn-xl .btn-arrow {
+  margin-left: -0.15rem;
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.btn-xl:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 3px rgb(254 205 0 / 0.3),
+    0 18px 34px -14px rgb(254 205 0 / 0.45);
+}
+.btn-xl:hover .btn-arrow {
+  transform: translateX(6px);
+}
+.btn-xl:active {
+  transform: translateY(-1px) scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-xl::after {
+    animation: none;
+    display: none;
+  }
+  .btn-xl:hover {
+    transform: none;
+  }
+}
 .hero-rating {
   display: inline-flex;
   align-items: center;
@@ -712,7 +757,10 @@
   }
   .hero-review {
     max-width: 22rem;
-    margin-left: calc(var(--i) * 2.5rem);
+    margin-left: calc(var(--i) * 3rem);
+  }
+  .hero-review + .hero-review {
+    margin-top: -0.25rem;
   }
 }
 
